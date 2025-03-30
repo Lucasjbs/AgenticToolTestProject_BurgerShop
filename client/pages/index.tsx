@@ -1,6 +1,13 @@
 import React, { useState, useRef, useEffect } from "react";
 import Head from "next/head";
 import Image from "next/image";
+import Header from "../components/Layout/Header";
+import Footer from "../components/Layout/Footer";
+import Mission from "../components/Card/Mission";
+import ContactForm from "../components/Forms/ContactForm";
+import StoreMap from "@/components/Dynamic/StoreMap";
+import UserRating from "@/components/Dynamic/UserRating";
+import NewsletterForm from "@/components/Forms/NewsletterForm";
 
 const HomePage: React.FC = () => {
   // State for burger slider
@@ -115,38 +122,7 @@ const HomePage: React.FC = () => {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      {/* Header with backdrop */}
-      <header className="header-container">
-        <div className="header-content">
-          <div className="logo-container">
-            <div className="burger-icon">
-              <Image src="/burger_logo.png" alt="Logo" width={50} height={50} />
-            </div>
-            <h1 className="brand-name">The Burger Shop</h1>
-          </div>
-          <div className="backdrop-container">
-            <Image 
-              src="/header_backdrop.png" 
-              alt="Header backdrop" 
-              layout="fill" 
-              objectFit="cover" 
-              className="header-backdrop" 
-            />
-          </div>
-          <nav className="nav-links">
-            <a href="#" className="nav-link active">Home</a>
-            <a href="#" className="nav-link">Menu</a>
-            <a href="#" className="nav-link">About</a>
-            <a href="#" className="cart-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="9" cy="21" r="1"></circle>
-                <circle cx="20" cy="21" r="1"></circle>
-                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-              </svg>
-            </a>
-          </nav>
-        </div>
-      </header>
+      <Header />
 
       {/* Hero Section */}
       <section className="hero-section">
@@ -181,46 +157,19 @@ const HomePage: React.FC = () => {
                 <span 
                   key={index} 
                   className={`slider-dot ${index === currentBurgerIndex ? 'active' : ''}`}
-                  onClick={() => setCurrentBurgerIndex(index)}
-                ></span>
+                  onClick={() => setCurrentBurgerIndex(index)}>
+
+                </span>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Map Section */}
-      <section className="map-section">
-        <div className="map-container">
-          <Image
-            src="/BurgerShopMap.png"
-            alt="Map location of The Burger Shop"
-            width={1200}
-            height={600}
-            objectFit="contain"
-            layout="responsive"
-          />  
-        </div>
-      </section>
+      <StoreMap />
+      <UserRating />
+      <NewsletterForm />
 
-      {/* Rate Us Section */}
-      <section className="rate-us-section">
-        <h2 className="section-title">Rate Us!</h2>
-        <div className="rating-stars">
-          {[1, 2, 3, 4, 5].map((star) => (
-            <span key={star} className="star">★</span>
-          ))}
-        </div>
-        <p className="newsletter-text">Sign up for our newsletter for updates and coupons!</p>
-        <div className="newsletter-form">
-          <input 
-            type="email" 
-            placeholder="email@domain.com" 
-            className="email-input" 
-          />
-          <button className="signup-btn">Sign up</button>
-        </div>
-      </section>
 
       {/* Social Media Section */}
       <section className="social-section">
@@ -237,27 +186,8 @@ const HomePage: React.FC = () => {
           </a>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="footer">
-        <div className="footer-content">
-          <div className="footer-info">
-            <p className="address">1234 Burger Street</p>
-            <p className="location">Burgertown, AA, 12345</p>
-            <p className="phone">+1 (555) 555-5555</p>
-          </div>
-          <div className="hours-info">
-            <p className="weekday">Mon-Fri: 11am-9pm</p>
-            <p className="saturday">Sat: 11am-10pm</p>
-            <p className="sunday">Sun: 2pm-8pm</p>
-          </div>
-          <div className="footer-social">
-            <a href="#" className="footer-social-link">f</a>
-            <a href="#" className="footer-social-link">📷</a>
-            <a href="#" className="footer-social-link">P</a>
-          </div>
-        </div>
-      </footer>
+      
+      <Footer />
     </div>
   );
 };
