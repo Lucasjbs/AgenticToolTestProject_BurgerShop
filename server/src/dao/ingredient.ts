@@ -1,7 +1,8 @@
 import { IIngredient } from "../model";
 
+// make a database call to get an ingredient by id
 export async function getIngredientById(id: number): Promise<IIngredient> {
-  // make a database call to get an ingredient by id
+
   return {
     id,
     name: "Cheese",
@@ -9,18 +10,20 @@ export async function getIngredientById(id: number): Promise<IIngredient> {
   };
 }
 
+// make a database call to get ingredients by ids
 export async function getIngredientsByIds(
   ids: number[]
 ): Promise<IIngredient[]> {
-  // make a database call to get ingredients by ids
   return [];
 }
 
+// make a database call to get all ingredients
 export async function listAllIngredients(): Promise<IIngredient[]> {
-  // make a database call to get all ingredients
+
   return [];
 }
 
+// make a database call to save an ingredient
 export async function saveIngredient(ingredient: IIngredient): Promise<void> {
-  // make a database call to save an ingredient
+  
 }
