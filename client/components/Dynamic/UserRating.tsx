@@ -1,6 +1,9 @@
+import { Rating } from "@mui/material"
+
 function UserRating() {
     return(
         <>
+            
             <section className="rate-us-section">
                 <h2 className="section-title">Rate Us!</h2>
                 <div className="rating-stars">
