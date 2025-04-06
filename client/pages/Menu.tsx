@@ -1,0 +1,22 @@
+import PageTitle from "@/components/Card/PageTitle";
+import DisplayMenu from "@/components/Dynamic/DisplayMenu";
+
+function Menu() {
+
+    let foodMenu = [    ["Fillet Steak Burger", "Featured Items", "9.99"],
+                        ["Sunny-Side Burger", "Featured Items", "9.99"],
+                        ["Fillet Steak Burger", "Specials", "9.99"],
+                        ["Sunny-Side Burger", "Specials", "9.99"],
+                        ["Classic Cheeseburger", "Classics", "9.99"],
+                        ["Classic Hamburger", "Classics", "9.99"] ];
+
+    return(
+        <>
+            <PageTitle title="Menu"/>
+
+            <DisplayMenu itemsList={foodMenu}/>
+        </>
+    )
+}
+
+export default Menu

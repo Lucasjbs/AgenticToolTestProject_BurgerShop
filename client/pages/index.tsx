@@ -7,6 +7,13 @@ import NewsletterForm from "@/components/Forms/NewsletterForm";
 import SocialMedia from "@/components/Card/SocialMedia";
 import ImageSlider from "@/components/Dynamic/ImageSlider";
 
+import { HashRouter as Router, Routes, Route } from "react-router-dom";
+import PropTypes from 'prop-types';
+
+import Menu from "./Menu";
+import Review from "@/components/Card/Review";
+import DisplayMenu from "@/components/Dynamic/DisplayMenu";
+
 const HomePage: React.FC = () => {
 
   return (
@@ -18,7 +25,7 @@ const HomePage: React.FC = () => {
       </Head>
 
       <Header />
-      
+
       <ImageSlider />
       <StoreMap />
       <UserRating />
