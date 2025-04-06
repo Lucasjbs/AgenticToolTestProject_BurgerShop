@@ -1,18 +1,10 @@
 import Head from "next/head";
 import Header from "../components/Layout/Header";
 import Footer from "../components/Layout/Footer";
-import StoreMap from "@/components/Dynamic/StoreMap";
-import UserRating from "@/components/Dynamic/UserRating";
-import NewsletterForm from "@/components/Forms/NewsletterForm";
-import SocialMedia from "@/components/Card/SocialMedia";
-import ImageSlider from "@/components/Dynamic/ImageSlider";
+
 
 import { HashRouter as Router, Routes, Route } from "react-router-dom";
-import PropTypes from 'prop-types';
-
-import Menu from "./Menu";
-import Review from "@/components/Card/Review";
-import DisplayMenu from "@/components/Dynamic/DisplayMenu";
+import Home from "./Home";
 
 const HomePage: React.FC = () => {
 
@@ -26,12 +18,7 @@ const HomePage: React.FC = () => {
 
       <Header />
 
-      <ImageSlider />
-      <StoreMap />
-      <UserRating />
-      <NewsletterForm />
-      <SocialMedia />
-      
+      <Home />
       <Footer />
     </div>
   );
