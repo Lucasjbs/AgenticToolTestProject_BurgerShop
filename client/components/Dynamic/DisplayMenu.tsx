@@ -23,7 +23,7 @@ function DisplayMenu (menu :{itemsList : string[][]}) {
             if(menu.itemsList[j][1].toString() === c) {
                 menuSections.push(  <div className="menu-item">
                                         <a>{menu.itemsList[j][0]}</a>
-                                        <hr className="menu-item-guide"/>
+                                        <div className="menu-item-guide"></div>
                                         <p>{menu.itemsList[j][2]}</p>
                                         <button className="menu-add-button">+ Add</button>
                                     </div> )
@@ -33,6 +33,7 @@ function DisplayMenu (menu :{itemsList : string[][]}) {
     return(
         <>
             {menuSections.map(food => food)}
+            <div className="spacer"></div>
         </>
     );
 

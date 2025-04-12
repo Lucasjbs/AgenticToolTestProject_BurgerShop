@@ -12,9 +12,12 @@ function Menu() {
 
     return(
         <>
-            <PageTitle title="Menu"/>
+            <div className="menu-page">
+                <PageTitle title="Menu"/>
 
-            <DisplayMenu itemsList={foodMenu}/>
+                <DisplayMenu itemsList={foodMenu}/>
+            </div>
+
         </>
     )
 }

@@ -5,6 +5,7 @@ import Footer from "../components/Layout/Footer";
 
 import { HashRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./Home";
+import Menu from "./Menu";
 
 const HomePage: React.FC = () => {
 
@@ -15,10 +16,10 @@ const HomePage: React.FC = () => {
         <meta name="description" content="Delicious burgers and more" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-
       <Header />
 
       <Home />
+      
       <Footer />
     </div>
   );
