@@ -150,6 +150,8 @@
   /* Map Section */
   .map-section {
     margin: .75rem auto;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
     background-color: var(--white);
     border-radius: 10px;
     overflow: hidden;
@@ -157,25 +159,11 @@
   }
   
   .map-container {
+    margin: .75rem auto;
     position: relative;
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-  }
-  
-  .location-info {
-    padding: 1.5rem;
-    background-color: rgba(255, 255, 255, 0.9);
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  }
-  
-  .location-info p {
-    margin-bottom: 8px;
-    font-size: 0.9rem;
   }
 
   /* Rate/News Section */

@@ -6,6 +6,7 @@ import Footer from "../components/Layout/Footer";
 import { HashRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./Home";
 import Menu from "./Menu";
+import About from "./About";
 
 const HomePage: React.FC = () => {
 
