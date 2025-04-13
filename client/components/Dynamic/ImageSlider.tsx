@@ -110,12 +110,6 @@ function ImageSlider() {
 
         return (
             <>
-                <section className="hero-section">
-                    <div className="hero-content">
-                        <h2 className="hero-title">Our Top Sellers!</h2>
-                        <p className="hero-subtitle">Order Now!</p>
-                        <button className="browse-btn">Browse</button>
-                    </div>
                     <div className="hero-image-container">
                         <div 
                             className="burger-image"
@@ -148,7 +142,6 @@ function ImageSlider() {
                             </div>
                         </div>
                     </div>
-                </section>
             </>
         );
     };

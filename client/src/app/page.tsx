@@ -1,3 +1,5 @@
+"use client"
+
 import Head from "next/head";
 import Header from "../../components/Layout/Header";
 import Footer from "../../components/Layout/Footer";
@@ -10,22 +12,33 @@ import ImageSlider from "../../components/Dynamic/ImageSlider";
 import MenuPage from "./menu/page";
 import Review from "../../components/Card/Review";
 import DisplayMenu from "../../components/Dynamic/DisplayMenu";
+import TopSellers from "../../components/Card/TopSellers";
+
+
+
+import "../../styles/home.css";
 
 const HomePage: React.FC = () => {
 
   return (
-    <div className="burger-shop-home">
-      <Head>
-        <title>The Burger Shop - Home</title>
-        <meta name="description" content="Delicious burgers and more" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
-      <ImageSlider />
-      <StoreMap />
-      <UserRating />
-      <NewsletterForm />
-      <SocialMedia />
+    <>
+    <div className="home-page">
+        <section className="hero-section">
+            <TopSellers />
+            <ImageSlider />
+        </section>
+
+        <StoreMap />
+
+        <section className="rate-news-section">
+            <UserRating />
+            <NewsletterForm />
+        </section>
+
+        <SocialMedia />
+        
     </div>
+</>
   );
 };
 

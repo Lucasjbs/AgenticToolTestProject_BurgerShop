@@ -11,9 +11,6 @@ function DisplayMenu (menu :{itemsList : string[][]}) {
 
     let categories = new Set(tempArray);
 
-
-    let menuDisplay : JSX.Element[] = [];
-
     for(const c of categories) {
         menuSections.push(      <div className="menu-category">
                                     <h2>{c}</h2>

@@ -17,7 +17,6 @@
 
 /* Company Identity */
 .brand-identity {
-    background-color: blueviolet;
     grid-column-start: 1;
     margin: .75rem 5%;
 }
@@ -95,7 +94,6 @@ sup {
 .contact-form {
     margin: .75rem 5%;
     grid-column-start: 3;
-    background-color: brown;
     padding: 1rem;
 }
 
