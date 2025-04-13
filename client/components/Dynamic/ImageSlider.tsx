@@ -1,3 +1,4 @@
+"use client"
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
@@ -109,38 +110,45 @@ function ImageSlider() {
 
         return (
             <>
-                <div className="hero-image-container">
-                    <div 
-                        className="burger-image"
-                        ref={sliderRef}
-                        onMouseDown={handleMouseDown}
-                        onMouseMove={handleMouseMove}
-                        onMouseUp={handleMouseUp}
-                        onMouseLeave={handleMouseLeave}
-                        onTouchStart={handleTouchStart}
-                        onTouchMove={handleTouchMove}
-                        onTouchEnd={handleTouchEnd}
-                    >
-                        <Image 
-                                src={burgers[currentBurgerIndex].src}
-                                alt={`Delicious ${burgers[currentBurgerIndex].label} burger`}
-                                width={400}
-                                height={400}
-                                objectFit="cover"
-                                draggable={false}
-                        />
-                        <div className="burger-label">{burgers[currentBurgerIndex].label}</div>
-                        <div className="slider-indicators">
-                            {burgers.map((_, index) => (
-                                                        <span 
-                                                                key={index} 
-                                                                className={`slider-dot ${index === currentBurgerIndex ? 'active' : ''}`}
-                                                                onClick={() => setCurrentBurgerIndex(index)}>
-                                                        </span>
-                            ))}
+                <section className="hero-section">
+                    <div className="hero-content">
+                        <h2 className="hero-title">Our Top Sellers!</h2>
+                        <p className="hero-subtitle">Order Now!</p>
+                        <button className="browse-btn">Browse</button>
+                    </div>
+                    <div className="hero-image-container">
+                        <div 
+                            className="burger-image"
+                            ref={sliderRef}
+                            onMouseDown={handleMouseDown}
+                            onMouseMove={handleMouseMove}
+                            onMouseUp={handleMouseUp}
+                            onMouseLeave={handleMouseLeave}
+                            onTouchStart={handleTouchStart}
+                            onTouchMove={handleTouchMove}
+                            onTouchEnd={handleTouchEnd}
+                        >
+                            <Image 
+                                    src={burgers[currentBurgerIndex].src}
+                                    alt={`Delicious ${burgers[currentBurgerIndex].label} burger`}
+                                    width={400}
+                                    height={400}
+                                    objectFit="cover"
+                                    draggable={false}
+                            />
+                            <div className="burger-label">{burgers[currentBurgerIndex].label}</div>
+                            <div className="slider-indicators">
+                                {burgers.map((_, index) => (
+                                                            <span 
+                                                                    key={index} 
+                                                                    className={`slider-dot ${index === currentBurgerIndex ? 'active' : ''}`}
+                                                                    onClick={() => setCurrentBurgerIndex(index)}>
+                                                            </span>
+                                ))}
+                            </div>
                         </div>
                     </div>
-                </div>
+                </section>
             </>
         );
     };

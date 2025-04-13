@@ -1,40 +1,31 @@
-import React, { ChangeEvent, useState } from 'react';
 
 function ContactForm() {
-
-    const [contactMethod, setContactMethod] = useState('email');
-
-    const handleContactChange = (event: ChangeEvent<HTMLInputElement>) => {
-        setContactMethod(event.target.value);
-      };
-
-
     return(
         <>
             <div className="contact-form">
                 <form id="contactus" method="post" action="contactform.php">
                     <div className="contact-field">
                         <label htmlFor="name">Name<sup>*</sup></label>
-                        <input name="custName" id="name" placeholder="John Doe" type="text" required/>
+                        <input name="custName" id="name" placeholder="first name" type="text" required/>
                     </div>
 
                     <div className="contact-field">
                         <label htmlFor="mail">E-mail<sup>*</sup></label>
-                        <input name="custEmail" id="mail" placeholder="JDoe123@domain.com" type="email" required />
+                        <input name="custEmail" id="mail" type="email" required />
                     </div>
 
                     <div className="contact-field">
-                        <label htmlFor="phone">Phone number<sup>*</sup></label>
-                        <input name="custPhone" id="phone" placeholder="(nnn) nnn-nnnn" type="tel" pattern="^\d{10}$|^(\(\d{3}\)\s*)?\d{3}[\s-]?\d{4}$" required />
+                        <label htmlFor="phone">Phone number</label>
+                        <input name="custPhone" id="phone" placeholder="(nnn) nnn-nnnn" type="tel" pattern="^\d{10}$|^(\(\d{3}\)\s*)?\d{3}[\s-]?\d{4}$"/>
                     </div>
 
                     <div className="contact-field">
-							<label>Preferred Contact Method</label>
-							<fieldset className="contact-method">
-								<input name="prefContact" id="cEmail" value="email" type="radio" checked={contactMethod === "email"} onChange={handleContactChange} />
+							<label>Preferred Contact Method<sup>*</sup></label>
+							<fieldset className="cmethod">
+								<input name="prefContact" id="cEmail" value="email" type="radio" checked/>
 								<label htmlFor="cEmail">E-mail</label>
 								
-								<input name="prefContact" id="cPhone" value="phone" type="radio" checked={contactMethod === "phone"} onChange={handleContactChange}/>
+								<input name="prefContact" id="cPhone" value="phone" type="radio" />
 								<label htmlFor="cPhone">Phone</label>
 							</fieldset>
 					</div>
@@ -44,12 +35,12 @@ function ContactForm() {
 					    <input name="custReason" id="reason" placeholder="ex: Are you hiring?" type="text" required/>
                     </div>
 
-                    <div className="message-field">
+                    <div className="contact-field">
                         <fieldset id="message">
                             <legend>Message<sup>*</sup></legend>
-                            
+                            <div className="messageField">
                                 <textarea name="message" id="messageBox" required></textarea>
-                            
+                            </div>
                         </fieldset>
                     </div>
                     <div className="contact-field">

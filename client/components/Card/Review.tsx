@@ -10,9 +10,9 @@ function Review(review: {name : string,
     return(
         <>
             <div className="review">
-                <h3>{review.name}</h3>
+                <h2>{review.name}</h2>
                 <p>{review.evaluation}</p>
-                <p className="about-stars">{rating} {review.stars}/5</p>
+                <p>{rating} {review.stars}/5</p>
             </div>
         </>
     );

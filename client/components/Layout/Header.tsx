@@ -1,5 +1,5 @@
 import Image from "next/image";
-
+import Link from "next/link";
 function Header() {
     return (
         <>
@@ -22,16 +22,16 @@ function Header() {
                         />
                       </div>
                       <nav className="nav-links">
-                        <a href="#" className="nav-link active">Home</a>
-                        <a href="#" className="nav-link">Menu</a>
-                        <a href="#" className="nav-link">About</a>
-                        <a href="#" className="cart-icon">
+                        <Link href="/" className="nav-link active">Home</Link>
+                        <Link href="/menu" className="nav-link">Menu</Link>
+                        <Link href="/about" className="nav-link">About</Link>
+                        <Link href="/card" className="cart-icon">
                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <circle cx="9" cy="21" r="1"></circle>
                             <circle cx="20" cy="21" r="1"></circle>
                             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
                           </svg>
-                        </a>
+                        </Link>
                       </nav>
                     </div>
                   </header>
