@@ -44,23 +44,8 @@ export async function getBurgersByIds(ids: number[]): Promise<IBurger[]> {
 
 // make a database call to get all burgers
 export async function listAllBurgers(): Promise<IBurger[]> {
-  const [rows] = await connection.query<BurgerRowList[]>("SELECT * FROM burgers");
-  console.log(rows[0]);
-  return rows[0];
-  return [
-    {
-      id: 1,
-      name: "Deluxe Burger",
-      category: "classic",
-      price: 10,
-    },
-    {
-      id: 2,
-      name: "Classic Cheeseburger",
-      category: "classic",
-      price: 9.99,
-    }
-  ];
+  const [rows] = await connection.query<BurgerRow[]>("SELECT * FROM burgers");
+  return rows;
 }
 
 // make a database call to save a burger
