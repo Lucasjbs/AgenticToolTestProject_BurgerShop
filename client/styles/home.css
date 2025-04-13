@@ -1,8 +1,10 @@
 /* Home Global */
 .home-page {
     margin: .75rem 20%;
+    padding-top: .75rem;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     border-radius: 10px;
+    background-color: var(--white);
 }
 
 /* Hero Section */
@@ -15,8 +17,6 @@
     margin: .75rem 5%;
     border-left: 3px solid var(--dark-primary);
     border-radius: 10px;
-    box-shadow: inset .1rem -7px 6px var(--white),
-                inset 5px -.2rem 5px var(--dark-primary);
   }
   
   .hero-content {
@@ -189,8 +189,6 @@
     margin: .75rem 5%;
     border-right: 3px solid var(--dark-primary);
     border-radius: 10px;
-    box-shadow: inset -.1rem 7px 6px var(--white),
-                inset -5px .2rem 5px var(--dark-primary);
   }
   
   /* User Rating */

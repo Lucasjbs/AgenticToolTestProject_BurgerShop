@@ -10,6 +10,8 @@
     display: flex;
     align-self: center;
     justify-self: center;
+    margin-left: 50%;
+    margin-right: 50%;
 }
 
 /* Menu */
@@ -63,14 +65,18 @@
     height: 2rem;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 950px) {
     .menu-page { 
-        margin: 3rem 10%;
+        margin: 3rem 1%;
     }
 
     .page-title {
         display: flex;
         align-self: center;
         justify-self: center;
+    }
+
+    .menu-category hr{
+        display: none;
     }
 }
