@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import * as BurgerService from "../service/burger-service";
+import { IBurger } from "../model";
 
 export const getAllBurgers = async (req: Request, res: Response) => {
   const burgers = await BurgerService.getAllBurgers();
@@ -18,8 +19,34 @@ export const getBurgersByIds = async (req: Request, res: Response) => {
   res.json(burgers);
 };
 
-export const createBurgerWithIngredients = async (req: Request, res: Response) => {
-  const { name, ingredients } = req.body;
-  const burger = await BurgerService.createBurgerWithIngredients(name, ingredients);
-  res.status(201).json(burger);
+export const createBurger = async (req: Request, res: Response) => {
+  try {
+    const {
+      name,
+      price,
+      category,
+      description,
+      image_url,
+      ingredients,
+    } = req.body;
+
+    const parsedPrice: number = parseFloat(price);
+    const parsedIngredients: number[] = ingredients.map((i: any) => Number(i));
+
+    const newBurger: IBurger = {
+      id: 0,
+      name,
+      price: parsedPrice,
+      category,
+      description,
+      image_url,
+      ingredients: parsedIngredients,
+    };
+
+    const status = await BurgerService.createBurger(newBurger);
+    res.status(201).json(status);
+  } catch (error) {
+    console.error("Error creating burger:", error);
+    res.status(400).json({ message: "Failed to create burger." });
+  }
 };

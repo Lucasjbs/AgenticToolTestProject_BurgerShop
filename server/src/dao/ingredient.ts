@@ -1,29 +1,34 @@
 import { IIngredient } from "../model";
+import { connection } from "../utils";
+import { RowDataPacket } from "mysql2";
 
-// make a database call to get an ingredient by id
+type IIngredientRow = IIngredient & RowDataPacket;
+
 export async function getIngredientById(id: number): Promise<IIngredient> {
-
-  return {
-    id,
-    name: "Cheese",
-    price: 1,
-  };
+  const [rows] = await connection.query<IIngredientRow[]>("SELECT * FROM ingredients WHERE id = ?", [id]);
+  return rows[0];
 }
 
-// make a database call to get ingredients by ids
-export async function getIngredientsByIds(
-  ids: number[]
-): Promise<IIngredient[]> {
-  return [];
+export async function getIngredientsByIds(ids: number[]): Promise<IIngredient[]> {
+  if (ids.length === 0) return [];
+
+  const placeholders = ids.map(() => '?').join(', ');
+  const [rows] = await connection.query<IIngredientRow[]>(`SELECT * FROM ingredients WHERE id IN (${placeholders})`, ids);
+  return rows;
 }
 
-// make a database call to get all ingredients
-export async function listAllIngredients(): Promise<IIngredient[]> {
+export async function saveNewIngredient(name: string, price: number): Promise<any[]> {
+  const [result]: any = await connection.query(
+    "INSERT INTO ingredients (name, price) VALUES (?, ?)",
+    [name, price]
+  );
 
-  return [];
+  return [result.insertId];
 }
 
-// make a database call to save an ingredient
-export async function saveIngredient(ingredient: IIngredient): Promise<void> {
-  
+async function deleteIngredient(id: number): Promise<any[]> {
+  const [result]: any = await connection.query(
+    "DELETE FROM ingredients WHERE id = ?", [id]);
+
+  return [result.insertId];
 }
