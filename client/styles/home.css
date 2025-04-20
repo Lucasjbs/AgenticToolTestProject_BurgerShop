@@ -260,13 +260,13 @@
     margin-top: 2rem;
   }
   
-  .social-link {
+   .social-link {
     display: block;
     color: #000;
     transition: transform 0.3s;
   }
   
-  .social-circle {
+/*   .social-circle {
     width: 60px;
     height: 60px;
     border-radius: 50%;
@@ -276,12 +276,34 @@
     justify-content: center;
     font-size: 24px;
     font-weight: bold;
+  }  */
+
+  #facebook {
+    background-image: url("../public/facebook_128.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 128px;
+    height: 128px;
+  }
+
+  #instagram {
+    background-image: url("../public/instagram_128.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 128px;
+    height: 128px;
+  }
+
+  #pintrest {
+    background-image: url("../public/pintrest_128.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 128px;
+    height: 128px;
   }
   
   /* Changed all social circles to black */
-  .black-circle {
-    background-color: var(--black);
-  }
+  
   
   .social-link:hover {
     transform: scale(1.1);
@@ -383,5 +405,29 @@
 
     .map-large {
       display: none;
+    }
+
+    #facebook {
+      background-image: url("../public/facebook_128.png");
+      background-repeat: no-repeat;
+      background-size: cover;
+      width: 64px;
+      height: 64px;
+    }
+  
+    #instagram {
+      background-image: url("../public/instagram_128.png");
+      background-repeat: no-repeat;
+      background-size: cover;
+      width: 64px;
+      height: 64px;
+    }
+  
+    #pintrest {
+      background-image: url("../public/pintrest_128.png");
+      background-repeat: no-repeat;
+      background-size: cover;
+      width: 64px;
+      height: 64px;
     }
   }
