@@ -1,18 +1,15 @@
-import { IBurger } from "./burger";
-import { IIngredient } from "./ingredient";
 
 export interface IOrder {
-  lineItems: IOrderLineItem[];
-  breakdown: IOrderBreakdown;
-}
-
-export interface IOrderLineItem {
-  burger: IBurger;
-  ingredients: IIngredient[];
-}
-
-export interface IOrderBreakdown {
+  id: number;
+  user_token: string;
   subtotal: number;
   tax: number;
   total: number;
+  created_at: string;
+  line_items: IOrderLineItem[];
+}
+
+export interface IOrderLineItem {
+  burger_id: number;
+  ingredient_list: number[];
 }

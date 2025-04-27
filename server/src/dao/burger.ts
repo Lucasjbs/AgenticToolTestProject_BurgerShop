@@ -37,3 +37,8 @@ async function deleteBurger(id: number): Promise<any[]> {
 
   return [result.insertId];
 }
+
+export async function getAllBurgersIds(): Promise<IBurger[]> {
+  const [rows] = await connection.query<BurgerRow[]>("SELECT id FROM burgers");
+  return rows;
+}

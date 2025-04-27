@@ -32,3 +32,8 @@ async function deleteIngredient(id: number): Promise<any[]> {
 
   return [result.insertId];
 }
+
+export async function getAllIngredientsIds(): Promise<IIngredient[]> {
+  const [rows] = await connection.query<IIngredientRow[]>("SELECT id FROM ingredients");
+  return rows;
+}
