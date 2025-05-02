@@ -1,5 +1,6 @@
 import { RowDataPacket } from "mysql2";
 import { connection } from "../utils";
+import { ILineItemIngredient } from "../model";
 
 export async function saveLineItemIngredients(line_item_ids: number[], ingredient_ids: number[][]): Promise<void> {
   if (line_item_ids.length === 0) return;
@@ -22,3 +23,14 @@ export async function saveLineItemIngredients(line_item_ids: number[], ingredien
     values.flat()
   );
 }
+
+  export async function getLineItemIngredients(line_item_ids: number[]): Promise<ILineItemIngredient[]> {
+    const placeholders = line_item_ids.map(() => '?').join(', ');
+
+    const [rows] = await connection.query<ILineItemIngredient[]>(
+      `SELECT * FROM line_item_ingredients WHERE line_item_id IN (${placeholders})`, 
+      line_item_ids
+    );
+
+    return rows;
+  }

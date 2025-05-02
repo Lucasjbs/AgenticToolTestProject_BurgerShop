@@ -2,6 +2,7 @@
 export interface IOrder {
   id: number;
   user_token: string;
+  user_name: string;
   subtotal: number;
   tax: number;
   total: number;
@@ -10,6 +11,12 @@ export interface IOrder {
 }
 
 export interface IOrderLineItem {
+  id: number
   burger_id: number;
   ingredient_list: number[];
 }
+
+
+// ICheckoutOrder
+
+// ICheckoutLineItem

@@ -1,5 +1,8 @@
 import { RowDataPacket } from "mysql2";
 import { connection } from "../utils";
+import { IOrderLineItem } from "../model";
+
+type LineItemData = IOrderLineItem & RowDataPacket;
 
 export async function saveLineItems(order_id: number, burger_ids: number[]): Promise<number[]> {
     if (burger_ids.length === 0) return [];
@@ -15,4 +18,9 @@ export async function saveLineItems(order_id: number, burger_ids: number[]): Pro
       const insertedIds = Array.from({ length: affectedRows }, (_, i) => insertId + i);
     
       return insertedIds;
+  }
+
+  export async function getLineItemsByOrder(order_id: number): Promise<IOrderLineItem[]> {
+    const [rows] = await connection.query<LineItemData[]>("SELECT * FROM line_items WHERE order_id = ?", [order_id]);
+    return rows;
   }

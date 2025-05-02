@@ -2,8 +2,10 @@ import { Request, Response } from "express";
 import * as CheckoutService from "../service/checkout-service";
 import { IOrderLineItem } from "../model";
 
-export const getUserCheckout = async (req: Request, res: Response) => {
-    const id = parseInt(req.params.id);
+export const getCheckoutByToken = async (req: Request, res: Response) => {
+    const user_token: string = req.headers["user_token"] as string;
+    const user_order = await CheckoutService.getCheckoutByToken(user_token);
+    res.json(user_order);
 }
 
 export const saveUserCheckout = async (req: Request, res: Response) => {

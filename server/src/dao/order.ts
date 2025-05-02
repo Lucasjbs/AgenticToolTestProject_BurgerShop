@@ -10,6 +10,7 @@ export async function getOrderById(id: number): Promise<IOrder> {
   return {
     id: 1,
     user_token: "",
+    user_name: "",
     subtotal: 1,
     tax: 1,
     total: 1,
