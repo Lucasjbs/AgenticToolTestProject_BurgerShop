@@ -1,6 +1,6 @@
 # 🍔 Burger Shop Website - Backend Documentation
 
-This is the back end documentation for the Burger Shop Webside. Its purpose is to guide the developers how to use and what to expect from the back end API.
+This is the backend documentation for the Burger Shop Website. This guide is intended to help developers understand, use, and maintain the backend API.
 
 ---
 
@@ -31,23 +31,34 @@ npm run dev
 
 - Listens on default port http://localhost:8080/
 
-- Handles data and logic for burgers, ingredients and orders
+## 🌐 Environment Configuration
 
-## 📁 Basic Folder Structure
+You will need to create a .env file in the server directory with the following structure:
+
+```
+ADMIN_TOKEN=insert_env_admin_token
+
+DB_HOST=insert_host
+DB_USER=insert_user
+DB_PASSWORD=insert_password
+DB_NAME=insert_name
+DB_PORT=insert_port
+```
+
+## 📁 Root Folder Layout
 
 ```
 server
-├── build           # Created by npm run build
-├── migrations      # Insert data into the database (need MySQL installed)
-├── node_modules    # Created by npm install
-├── scripts         
-├── src             # Where the project files are located
-├── .env            # Enviroment Variables file
-├── .gitignore      # Instructions for GIT to ignore certain files
+├── build           # Output folder from TypeScript compilation (created by npm run build)
+├── migrations      # Seeding logic for MySQL
+├── node_modules    # Installed npm dependencies (created by npm install)
+├── scripts         # Auxiliary scripts (e.g., migrations, seeding)
+├── src             # Main application source code
+├── .env            # Environment variables
+├── .gitignore      # Files and folders ignored by Git
 ├── package-lock.json
-├── package.json
-└── tsconfig.json
-
+├── package.json    # Project metadata and scripts
+└── tsconfig.json   # TypeScript compiler configuration
 
 ```
 
@@ -55,20 +66,20 @@ server
 
 ## 🔎 Source Folder Structure
 
-This project was built using Controller ==> Service ==> DAO architecture. The flow of the data generally follows this order:
+This backend uses a Controller ➡ Service ➡ DAO layered architecture, as such, the data flow typically follows this order:
 
-index.ts ==> router ==> controller ==>  service ==>  dao
+index.ts ➡ router ➡ controller ➡ service ➡ dao
 
 ```
 server
-├── controller   # Handle Requests and Responses.
-├── dao          # Handle CRUD operations on the database.
-├── middleware   # Validate certain routes before it reaches the Controller.
-├── model        # Interfaces for objects used in the files.
-├── router       # Handle the routes and calls the appropriate Controller.
-├── service      # Handle business requirements.
-├── utils        # Store utility files such as database.ts, that is used to connect the backend to the MySQL database.
-└── index.ts     # Entrypoint of the application.
+├── controller   # Handle incoming requests and return responses
+├── dao          # Perform direct database interactions (CRUD)
+├── middleware   # Middleware logic (e.g., validations, auth)
+├── model        # TypeScript interfaces and type definitions
+├── router       # Define application routes and link controllers
+├── service      # Handle business logic and data transformation
+├── utils        # Utility modules (e.g., MySQL DB connection helper)
+└── index.ts     # Application entry point
 
 ```
 
@@ -76,7 +87,7 @@ server
 
 ## 🔀 How to handle the API Routes?
 
-Here is the overview to what each route do, what it expects and what it returns as result:
+Below is a summary of the main API routes, their methods, purposes, and expected behaviors:
 
 | Route                                               | Method    | Description                                 |
 |-----------------------------------------------------|-----------|---------------------------------------------|
