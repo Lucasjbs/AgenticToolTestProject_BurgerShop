@@ -112,6 +112,10 @@ a {
   color: var(--white);
 }
 
+#cart-button {
+  cursor: pointer;
+}
+
 
 /* Footer */
 .footer {
@@ -155,6 +159,52 @@ a {
   opacity: 0.8;
 }
 
+/* shopping cart overlay */
+.shopping-cart-overlay {
+  z-index: 100;
+  background-color: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 80px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.shopping-cart-popup {
+  z-index: 101;
+  background-color: var(--white);
+  color: var(--text-color);
+  display: block;
+  text-align: left;
+  padding: 3rem;
+  border-radius: 3rem 0px 0px 3rem;
+  position: fixed;
+  top: 80px;
+  left: 75%;
+  width: 25%;
+  height: 60%;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+}
+
+.shopping-cart-guide {
+  height: 1px;
+  max-height: 1px;
+  margin-left: .5rem;
+  margin-right: .5rem;
+  flex-grow: 2;
+  border: 1px dashed var(--black);
+}
+
+.shopping-cart-popup ul  { 
+  margin-left: 10px;
+  list-style-type: none;
+  font-style: italic;
+  color: var(--gray);
+}
 
 
 /* Add a subtle animation for slide transitions */

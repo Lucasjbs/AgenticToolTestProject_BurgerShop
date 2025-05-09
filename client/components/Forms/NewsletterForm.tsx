@@ -27,7 +27,6 @@ function NewsletterForm() {
     }
 
     return (
-        // change class name and css
         <>
             <div className="newsletter-form">
                 <p>
@@ -50,8 +49,8 @@ function NewsletterForm() {
                 <>
                     <div className="coupon-overlay" onClick={closeCoupon}></div>
                         <Coupon message="Enjoy the newsletter, here's a 5% off coupon on us"
-                        discount={5}
-                        code="NEWS5"
+                                discount={5}
+                                code="NEWS5"
                         />
                     
                 </>

@@ -1,6 +1,22 @@
+"use client"
+
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
+import ShoppingCart from "../Overlays/ShoppingCart";
+
 function Header() {
+
+  const [showCartOverlay, setCartOverlay] = useState(false);
+
+  const displayCart = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    setCartOverlay(!showCartOverlay);  
+  };
+
+  const closeCart = (event: React.MouseEvent) => {
+    setCartOverlay(false);  
+  };
+
     return (
         <>
             {/* Header with backdrop */}
@@ -25,13 +41,22 @@ function Header() {
                         <Link href="/" className="nav-link active">Home</Link>
                         <Link href="/menu" className="nav-link">Menu</Link>
                         <Link href="/about" className="nav-link">About</Link>
-                        <Link href="/card" className="cart-icon">
+                        <a id="cart-button" onClick={displayCart}>
                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <circle cx="9" cy="21" r="1"></circle>
                             <circle cx="20" cy="21" r="1"></circle>
                             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
                           </svg>
-                        </Link>
+                        </a>
+
+                        {showCartOverlay &&
+                          <div className="shopping-cart-overlay" >
+                            <div className="shopping-cart-popup">
+                              <ShoppingCart/>
+                            </div>
+                          </div>
+                          
+                        }
                       </nav>
                     </div>
                   </header>
