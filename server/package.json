@@ -18,7 +18,8 @@
     "express": "^4.21.2",
     "fs": "^0.0.1-security",
     "mysql2": "^3.14.0",
-    "path": "^0.12.7"
+    "path": "^0.12.7",
+    "run": "^1.5.0"
   },
   "devDependencies": {
     "@types/cors": "^2.8.17",

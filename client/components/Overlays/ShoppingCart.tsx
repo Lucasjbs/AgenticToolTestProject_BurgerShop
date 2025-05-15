@@ -28,12 +28,13 @@ interface CheckoutData {
 
 interface SavedItem {
     burger_id?: number;
-    ingredients_list?: number[];
+    ingredient_list?: number[];
 }
 
 function ShoppingCart() {
     const [checkout, setCheckout] = useState<CheckoutData | null>(null);
 
+    // Remove item from shopping cart
     async function removeItem(indexToRemove: number) {
         if (!checkout) return;
     
@@ -41,20 +42,20 @@ function ShoppingCart() {
         const updatedSubtotal = updatedItems.reduce((acc, item) => acc + item.price, 0);
         const updatedTax = 2; // Adjust tax logic as needed
         const updatedTotal = updatedSubtotal + updatedTax;
-    
+        
         const updatedCheckout = {
-        ...checkout,
-        checkout_line_items: updatedItems,
-        subtotal: updatedSubtotal,
-        tax: updatedTax,
-        total: updatedTotal,
+            ...checkout,
+            checkout_line_items: updatedItems,
+            subtotal: updatedSubtotal,
+            tax: updatedTax,
+            total: updatedTotal,
         };
     
         setCheckout(updatedCheckout);
 
         const savedItems: SavedItem[] = updatedCheckout.checkout_line_items.map(burger => ({
             burger_id: burger.burger_id,
-            ingredients_list: burger.ingredient_list
+            ingredient_list: burger.ingredient_list
                 .filter(ing => !burger.removed_ingredients.some(removed => removed.ingredient_id === ing.ingredient_id))
                 .map(ing => ing.ingredient_id)
         }));
@@ -83,9 +84,9 @@ function ShoppingCart() {
             throw new Error("Failed to save updated checkout");
         }
     
-        console.log("Checkout successfully updated");
+            console.log("Checkout successfully updated");
         } catch (error) {
-        console.error("Error saving updated checkout:", error);
+            console.error("Error saving updated checkout:", error);
         }
     }
 
@@ -110,8 +111,8 @@ function ShoppingCart() {
             }
         }
 
-    fetchCheckout();
-  }, []);
+        fetchCheckout();
+    }, []);
 
     return (
         <>

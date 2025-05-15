@@ -39,6 +39,7 @@
 }
 
 .menu-item a{
+    cursor: pointer;
     margin-left: 6%;
     margin-right: .5rem;
 }
@@ -56,6 +57,32 @@
 .spacer {
     height: 2rem;
 }
+
+  /* Menu Item Overlay*/
+  .menu-item-overlay {
+    z-index: 100;
+    background-color: rgba(0, 0, 0, 0.5);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .menu-item-popup {
+    z-index: 101;
+    background-color: var(--white);
+    width: 50%;
+    display: block;
+    text-align: center;
+    padding: 3rem;
+    border-radius: 3rem;
+    position: fixed;
+    top: 15%;
+    left: 25%;
+    width: 50%;
+    height: 60%;
+  }
 
 @media (max-width: 950px) {
     .menu-page { 
