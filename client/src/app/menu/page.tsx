@@ -15,7 +15,6 @@ function Menu() {
   return(
       <>
           <div className="menu-page">
-              <PageTitle title="Menu"/>
 
               <DisplayMenu />
           </div>
