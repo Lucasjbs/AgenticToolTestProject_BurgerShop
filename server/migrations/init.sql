@@ -96,7 +96,11 @@ INSERT INTO burgers (name, price, category, description, image_url) VALUES
 ('Fillet Steak Burger', 5.99, 'specials', 'A special fillet beef burger.', 'fillet_burger.jpg'),
 ('Spicy Caribbean Burger', 5.39, 'specials', 'A special zinger fillet burger with spice.', 'caribbean_burger.jpg'),
 ('Chicken Sandwich', 4.99, 'alternatives', 'An alternative white meat burger.', 'chicken_burger.jpg'),
-('Turkey Burger', 8.69, 'alternatives', 'An alternative turkey meat burger.', 'turkey_burger.jpg');
+('Turkey Burger', 8.69, 'alternatives', 'An alternative turkey meat burger.', 'turkey_burger.jpg'),
+('Fries', 1.99, 'sides', 'A classic side dish.', 'fries.jpg'),
+('Baked Potato', 1.89, 'sides', 'A classic side dish.', 'baked_potato.jpg'),
+('Onion Rings', 0.99, 'sides', 'A classic side dish.', 'onion_rings.jpg'),
+('Cheese Curds', 1.59, 'sides', 'A classic side dish.', 'cheese_curds.jpg');
 
 -- Link burgers to their standard ingredients
 INSERT INTO burger_ingredients (burger_id, ingredient_id) VALUES

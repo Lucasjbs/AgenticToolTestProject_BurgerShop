@@ -40,19 +40,24 @@ export async function getBurgersByIds(ids: number[]): Promise<IBurger[]> {
 }
 
 export async function createBurger(newBurger: IBurger): Promise<string[]> {
-  const ingredients = await getIngredientsByIds(newBurger.ingredients);
-
-  const foundIds = ingredients.map(ingredient => ingredient.id);
-  const missingIds = newBurger.ingredients.filter(id => !foundIds.includes(id));
-
-  if (missingIds.length > 0) {
-    return [`Ingredients not available: ${missingIds.join(", ")}`];
+  const ingredientsExist = newBurger.ingredients && newBurger.ingredients.length > 0;
+  let foundIds: number[] = []
+  if(ingredientsExist){
+    const ingredients = await getIngredientsByIds(newBurger.ingredients);
+    foundIds = ingredients.map(ingredient => ingredient.id);
+    const missingIds = newBurger.ingredients.filter(id => !foundIds.includes(id));
+    
+    if (missingIds.length > 0) {
+      return [`Ingredients not available: ${missingIds.join(", ")}`];
+    }
   }
-
   // For future reference, I should have build beginTransaction here.
   const [burgerId] = await BurgerDAO.saveNewBurger(newBurger);
   const parsedBurgerId: number = parseInt(burgerId);
-  await BurgerIngredientDAO.saveBurgersStandardIngredients(parsedBurgerId, foundIds);
+  
+  if(ingredientsExist){
+    await BurgerIngredientDAO.saveBurgersStandardIngredients(parsedBurgerId, foundIds);
+  }
 
   return ["Success"];
 }
