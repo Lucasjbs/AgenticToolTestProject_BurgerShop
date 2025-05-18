@@ -16,8 +16,9 @@ function ContactForm() {
             <div className="contact-form">
                 <form id="contactus" method="post" action="contactform.php">
                     <div className="contact-field">
-                        <label htmlFor="name">Name<sup>*</sup></label>
-                        <input name="custName" id="name" placeholder="John Doe" type="text" required/>
+                        <label htmlFor="name">Full Name<sup>*</sup></label>
+                        <input name="custName" id="name" placeholder="John Doe" type="text" required
+                                pattern="^[A-Za-z]+(?:\s[A-Za-z]+)+$"/>
                     </div>
 
                     <div className="contact-field">

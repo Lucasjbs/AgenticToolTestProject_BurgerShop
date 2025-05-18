@@ -153,8 +153,6 @@ function ShoppingCart() {
             <h3>Sub-Total: ${checkout?.subtotal.toFixed(2)}</h3>
             <h3>Tax: ${checkout?.tax.toFixed(2)}</h3>
             <h3>Total: ${checkout?.total.toFixed(2)}</h3>
-
-            <button>Checkout</button>
         </div>
         </>
     );

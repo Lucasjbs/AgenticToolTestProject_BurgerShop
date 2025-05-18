@@ -52,7 +52,9 @@ function Header() {
                         {showCartOverlay &&
                           <div className="shopping-cart-overlay" >
                             <div className="shopping-cart-popup">
-                              <ShoppingCart/>
+                              <ShoppingCart />
+                              <Link href="/recommended" ><button onClick={closeCart} >Checkout</button></Link>
+                              <button onClick={closeCart}>Close</button>
                             </div>
                           </div>
                           

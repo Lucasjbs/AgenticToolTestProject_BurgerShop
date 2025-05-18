@@ -1,4 +1,3 @@
-// app/menu/page.tsx
 "use client"
 
 import "../../../styles/menu.css";
@@ -15,8 +14,8 @@ function Menu() {
   return(
       <>
           <div className="menu-page">
-
-              <DisplayMenu />
+            <PageTitle title="Menu"/>
+            <DisplayMenu />
           </div>
 
       </>
