@@ -1,11 +1,10 @@
 "use client"
 
-import "../../../../styles/menu.css";
+import "../../../../styles/menu.css"; // makle css page for checkout page
 
 
 import PageTitle from "../../../../components/Card/PageTitle";
 import ShoppingCart from "../../../../components/Overlays/ShoppingCart";
-import CustomerInfo from "../../../../components/Forms/CustomerInfo";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
