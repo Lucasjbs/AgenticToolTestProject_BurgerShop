@@ -4,6 +4,11 @@ import { RowDataPacket } from "mysql2";
 
 type IIngredientRow = IIngredient & RowDataPacket;
 
+export async function listAllIngredients(): Promise<IIngredient[]> {
+  const [rows] = await connection.query<IIngredientRow[]>("SELECT * FROM ingredients");
+  return rows;
+}
+
 export async function getIngredientById(id: number): Promise<IIngredient> {
   const [rows] = await connection.query<IIngredientRow[]>("SELECT * FROM ingredients WHERE id = ?", [id]);
   return rows[0];
