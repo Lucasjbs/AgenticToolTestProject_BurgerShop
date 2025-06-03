@@ -37,7 +37,7 @@ interface IMenuItem {
   name: string;
   price: number;
   description: string;
-  category: 'Burgers' | 'Sides' | 'Drinks';
+  category: string;
   image?: string;
   ingredients: number[];
 }
@@ -82,9 +82,14 @@ const DisplayMenu: React.FC = () => {
 
   const categorizedMenu = menuItems.reduce((acc, item) => {
     if (!acc[item.category]) {
-      acc[item.category] = [];
+      if (item.category !== "empty") {
+        acc[item.category] = [];
+      }
     }
-    acc[item.category].push(item);
+    
+    if (item.category !== "empty") {
+      acc[item.category].push(item);
+    }
     return acc;
   }, {} as Record<IMenuItem['category'], IMenuItem[]>);
 

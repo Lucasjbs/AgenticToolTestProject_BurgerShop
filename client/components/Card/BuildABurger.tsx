@@ -32,11 +32,11 @@ function BuildABurger(bab: {imageSrc : string,
                 
             </div>
             <div className="menu-description">
-                <p>{bab.pageDescription}</p>    
+                <p>{bab.pageDescription}</p>
             </div>
 
             {showBABOverlay && 
-                <div className="BAB-overlay" onClick={closeBAB}>
+                <div className="BAB-overlay">
                     <div className="BAB-popup">
                         <DisplayBABMenu/>
                         <button className="close-button" onClick={closeBAB}>x</button>

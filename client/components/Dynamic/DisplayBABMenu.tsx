@@ -133,9 +133,92 @@ function DisplayBABMenu() {
         const newChecked = [...checkedIngredients];
         newChecked[index].checked = event.target.checked;
         setCheckedIngredients(newChecked);
-        console.log("checked:")
-        console.log(checkedIngredients);
+
+        const BABIng = newChecked.filter(ing => ing.checked
+        ).map(item => item.ingredient_id);
     };
+
+    async function addItem() {
+        try {
+            const burgerResponse = await fetch(`http://localhost:8080/api/burgers/8`);
+            const burgerData: IMenuItem = await burgerResponse.json();
+
+            const selectedIngredients = checkedIngredients.filter(ing => ing.checked).map(item => item.ingredient_id);
+
+            const ingredientPostBody = { ids: selectedIngredients}
+
+            const ingredientResponse = await fetch("http://localhost:8080/api/ingredients/by-ids", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(ingredientPostBody),
+            });
+            const ingredientData: Ingredient[] = await ingredientResponse.json();
+            const formatIngredientData: Ingredient[] = ingredientData.map((ingredient: any) => ({
+                        ingredient_id: ingredient.id,
+                        ingredient_name: ingredient.name,
+                        price: ingredient.price
+            }));
+
+            const newBurger: CheckoutLineItem = {
+                burger_id: burgerData.id,
+                price: burgerData.price,
+                burger_name: burgerData.name,
+                image_url: burgerData.image ?? "",
+                removed_ingredients: [],
+                ingredient_list: formatIngredientData,
+            };
+
+            setCheckout((prevCheckout) => {
+                if (!prevCheckout) return prevCheckout;
+
+                const updatedCheckout = {
+                    ...prevCheckout,
+                    checkout_line_items: [...prevCheckout.checkout_line_items, newBurger],
+                };
+
+                saveCheckout(updatedCheckout);
+                return updatedCheckout;
+            });
+
+        } catch (error) {
+            console.log("Error fetching burger:", error);
+        }
+    }
+
+        async function saveCheckout(updatedCheckout: CheckoutData) {
+        const savedItems: SavedItem[] = updatedCheckout.checkout_line_items.map(burger => ({
+            burger_id: burger.burger_id,
+            ingredient_list: burger.ingredient_list
+                .filter(ing => !burger.removed_ingredients.some(removed => removed.ingredient_id === ing.ingredient_id))
+                .map(ing => ing.ingredient_id)
+        }));
+
+        
+        const checkoutPostBody = {
+            user_token: updatedCheckout.user_token,
+            user_name: updatedCheckout.user_name,
+            checkout_data: savedItems,
+        };
+
+        try {
+            const response = await fetch("http://localhost:8080/api/checkout/save-order", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "user_token": "34n1r#9tokeng",
+                },
+                body: JSON.stringify(checkoutPostBody),
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to save updated checkout");
+            }
+
+            console.log("Checkout successfully updated");
+        } catch (error) {
+            console.error("Error saving updated checkout:", error);
+        }
+    }
 
     return (
         <>
@@ -156,7 +239,7 @@ function DisplayBABMenu() {
                 ))}
                 
             </div>
-            <button>Add to Cart</button>
+            <button onClick={addItem}>Add to Cart</button>
         </>
     );
 }

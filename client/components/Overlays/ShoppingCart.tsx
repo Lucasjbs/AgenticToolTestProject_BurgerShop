@@ -39,8 +39,8 @@ function ShoppingCart() {
         if (!checkout) return;
     
         const updatedItems = checkout.checkout_line_items.filter((_, index) => index !== indexToRemove);
-        const updatedSubtotal = updatedItems.reduce((acc, item) => acc + item.price, 0);
-        const updatedTax = 2; // Adjust tax logic as needed
+        const updatedSubtotal = calcSubtotal(updatedItems);
+        const updatedTax = calcTax(updatedSubtotal);
         const updatedTotal = updatedSubtotal + updatedTax;
         
         const updatedCheckout = {
@@ -67,7 +67,7 @@ function ShoppingCart() {
                 "checkout_data": savedItems
             }
 
-            console.log(postBody);
+            //console.log(postBody);
 
             const response = await fetch("http://localhost:8080/api/checkout/save-order", {
                 method: "POST",
@@ -104,8 +104,14 @@ function ShoppingCart() {
                 throw new Error("Failed to fetch checkout data");
                 }
 
-                const data: CheckoutData = await response.json();
+                let data: CheckoutData = await response.json();
+                console.log("data: ");
+                console.log(data);
+                data.subtotal = calcSubtotal(data.checkout_line_items);
+                data.tax = calcTax(data.subtotal);
+                data.total = data.subtotal + data.tax;
                 setCheckout(data);
+                
             } catch (error) {
                 console.error("Error:", error);
             }
@@ -113,6 +119,36 @@ function ShoppingCart() {
 
         fetchCheckout();
     }, []);
+
+    function calcBABTotal(babItem: CheckoutLineItem){
+        let price = 0;
+        babItem.ingredient_list.map(item => {
+            price += item.price
+        })
+        return price;
+    }
+
+    function calcSubtotal(custOrder: CheckoutLineItem[]) {
+        let subtotal = 0;
+        custOrder?.map(item => {
+            if(item.burger_id === 8) {
+                let burgerCost = 0;
+                item.ingredient_list.map(item => {
+                    burgerCost += item.price;
+                })
+                subtotal += burgerCost;
+            } else {
+                subtotal += item.price;
+            }
+            
+        });
+        return subtotal;
+    }
+
+    function calcTax(subtotal: number) {
+        const tax = subtotal * .08;
+        return tax;
+    }
 
     return (
         <>
@@ -133,15 +169,31 @@ function ShoppingCart() {
                 <div className="order-item"> 
                     <p>{item.burger_name}</p>
                     <div className="shopping-cart-guide"></div>
-                    <p>Price: ${item.price.toFixed(2)}</p>
+                    {item.burger_id !== 8 && (
+                        <p>Price: ${item.price.toFixed(2)}</p>
+                    )}
+                    {item.burger_id === 8 && (
+                        <p>Price: ${calcBABTotal(item).toFixed(2)}</p>
+                        
+                    )}
                     <button onClick={() => removeItem(index)} data-id={index}>-</button>
                 </div>
 
-                {item.removed_ingredients.length > 0 && (
+                {item.removed_ingredients.length > 0  && item.burger_id !== 8 && (
                 <div>
                     <ul style={{ marginTop: 0 }}>
                     {item.removed_ingredients.map((ing) => (
                         <li key={ing.ingredient_id}>- {ing.ingredient_name}</li>
+                    ))}
+                    </ul>
+                </div>
+                )}
+
+                {item.burger_id === 8 && (
+                <div>
+                    <ul style={{ marginTop: 0 }}>
+                    {item.ingredient_list.map((ing) => (
+                        <li key={ing.ingredient_id}>+ {ing.ingredient_name}</li>
                     ))}
                     </ul>
                 </div>
