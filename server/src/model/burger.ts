@@ -13,7 +13,7 @@ export interface IBurger {
   id: number;
   name: string;
   price: number;
-  category: "classics" | "specials" | "alternatives" | "sides" | "kids" | "drinks";
+  category: "classics" | "specials" | "alternatives" | "sides" | "kids" | "drinks" | "empty";
   description: string;
   image_url: string;
   ingredients: number[];

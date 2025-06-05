@@ -92,7 +92,7 @@ export async function saveCheckout(user_token: string, user_name: string, checko
 
   const orderId = await orderDAO.saveOrder(user_token, user_name, subtotal, TAX, total);
 
-  const burgerIds = [...new Set(checkout_data.map(item => item.burger_id))];
+  const burgerIds = checkout_data.map(item => item.burger_id);
 
   const lineItemIds = await lineItemsDAO.saveLineItems(orderId, burgerIds);
   const ingredientLists = checkout_data.map(item => item.ingredient_list);

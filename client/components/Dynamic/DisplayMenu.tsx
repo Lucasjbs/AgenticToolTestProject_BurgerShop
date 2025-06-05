@@ -113,6 +113,7 @@ const DisplayMenu: React.FC = () => {
     fetchCheckout();
   }, []);
 
+  
   async function addItem(burgerId: number) {
     
     setRecentlyAdded(prev => [...prev, burgerId]);

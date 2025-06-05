@@ -1,16 +1,21 @@
 import { Request, Response } from "express";
 import * as IngredientService from "../service/ingredient-service";
 
+export const getAllIngredients = async (req: Request, res: Response) => {
+    const ingredient = await IngredientService.getAllIngredients();
+    res.json(ingredient);
+};
+
 export const getIngredientById = async (req: Request, res: Response) => {
     const id = parseInt(req.params.id);
-    const burger = await IngredientService.getIngredientById(id);
-    res.json(burger);
+    const ingredient = await IngredientService.getIngredientById(id);
+    res.json(ingredient);
 };
 
 export const getIngredientsByIds = async (req: Request, res: Response) => {
     const ids: number[] = req.body.ids;
-    const burger = await IngredientService.getIngredientsByIds(ids);
-    res.json(burger);
+    const ingredient = await IngredientService.getIngredientsByIds(ids);
+    res.json(ingredient);
 };
 
 export const createIngredient = async (req: Request, res: Response) => {

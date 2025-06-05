@@ -1,10 +1,22 @@
 import Image from "next/image";
+import DisplayBABMenu from "../Dynamic/DisplayBABMenu";
+import { useState } from "react";
 
 function BuildABurger(bab: {imageSrc : string,
                             imageAlt :string,
                             buttonLabel : string,
-                            buttonLink : string,
                             pageDescription : string}) {
+
+    const [showBABOverlay, setBABOverlay] = useState(false);
+    
+    const displayBAB = (event: React.MouseEvent) => {
+        setBABOverlay(true);  
+    };
+
+    const closeBAB = (event: React.MouseEvent) => {
+        setBABOverlay(false);  
+    };
+
     return(
         <>
             <div className="build-a-burger">
@@ -12,14 +24,25 @@ function BuildABurger(bab: {imageSrc : string,
                     src={bab.imageSrc}
                     alt={bab.imageAlt}
                     width={300}
+                    height={300}
                     objectFit="cover"
                     draggable={false}
                 />
-                <button className="build-a-burger-button">{bab.buttonLabel}</button>    
+                <button className="build-a-burger-button" onClick={displayBAB}>{bab.buttonLabel}</button>
+                
             </div>
             <div className="menu-description">
                 <p>{bab.pageDescription}</p>    
             </div>
+
+            {showBABOverlay && 
+                <div className="BAB-overlay" onClick={closeBAB}>
+                    <div className="BAB-popup">
+                        <DisplayBABMenu/>
+                        <button className="close-button" onClick={closeBAB}>x</button>
+                    </div>
+                </div>
+            }
         </>
     );
 }
