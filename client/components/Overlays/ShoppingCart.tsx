@@ -123,6 +123,22 @@ function ShoppingCart({ onClose }: ShoppingCartProps) {
         fetchCheckout();
     }, []);
 
+    
+    const handleOverlayClick = (e: React.MouseEvent) => {
+        if (e.target === e.currentTarget) {
+            console.log("Overlay clicked, closing cart");
+            onClose();
+        }
+    };
+
+    const handleCloseClick = (e: React.MouseEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+        console.log("Close button clicked");
+        onClose();
+    };
+    
+
     function calcBABTotal(babItem: CheckoutLineItem){
         let price = 0;
         babItem.ingredient_list.map(item => {
