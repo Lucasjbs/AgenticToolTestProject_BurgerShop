@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import "../../styles/ShoppingCart.css";
 
 interface Ingredient {
   ingredient_id: number;
@@ -31,10 +32,14 @@ interface SavedItem {
     ingredient_list?: number[];
 }
 
-function ShoppingCart() {
+interface ShoppingCartProps {
+    onClose: () => void;
+}
+
+function ShoppingCart({ onClose }: ShoppingCartProps) {
     const [checkout, setCheckout] = useState<CheckoutData | null>(null);
 
-    // Remove item from shopping cart
+    // removing items from cart
     async function removeItem(indexToRemove: number) {
         if (!checkout) return;
     
@@ -76,13 +81,11 @@ function ShoppingCart() {
                     "user_token": "34n1r#9tokeng",
                 },
                 body: JSON.stringify(postBody)
-
-
-        });
+            });
     
-        if (!response.ok) {
-            throw new Error("Failed to save updated checkout");
-        }
+            if (!response.ok) {
+                throw new Error("Failed to save updated checkout");
+            }
     
             console.log("Checkout successfully updated");
         } catch (error) {
@@ -152,17 +155,31 @@ function ShoppingCart() {
 
     return (
         <>
-        <div className="shopping-cart">
-            <form>
-            <input id="signInEmail" type="email" placeholder="JDoe123@domain.com" />
-            <input id="signInPassword" type="password" />
-            <input id="submitSignIn" type="submit" value="sign in" />
-            </form>
+            <div className="cart-overlay" onClick={handleOverlayClick}></div>
+            <div className="shopping-cart">
+                <div className="cart-header">
+                    <h2>🛒 Your Cart</h2>
+                    <button 
+                        className="close-button" 
+                        onClick={handleCloseClick} 
+                        title="Close cart"
+                        type="button"
+                    >
+                        ×
+                    </button>
+                </div>
+                
+                <div className="cart-content">
+                    <form>
+                        <input id="signInEmail" type="email" placeholder="Enter your email" />
+                        <input id="signInPassword" type="password" placeholder="Enter your password" />
+                        <input id="submitSignIn" type="submit" value="Sign In" />
+                    </form>
 
-            <h2>Cart</h2>
-            <hr />
-            <h3>Item</h3>
-            <h3>Cost</h3>
+                    <div className="headers">
+                        <h3>Item</h3>
+                        <h3>Price</h3>
+                    </div>
 
             {checkout?.checkout_line_items.map((item, index) => (
             <div key={item.burger_id} style={{ marginBottom: "1rem" }}>
@@ -201,11 +218,26 @@ function ShoppingCart() {
             </div>
             ))}
 
-            <hr />
-            <h3>Sub-Total: ${checkout?.subtotal.toFixed(2)}</h3>
-            <h3>Tax: ${checkout?.tax.toFixed(2)}</h3>
-            <h3>Total: ${checkout?.total.toFixed(2)}</h3>
-        </div>
+                    <div className="total-section">
+                        <h3>
+                            <span>Sub-Total:</span>
+                            <span>${checkout?.subtotal.toFixed(2)}</span>
+                        </h3>
+                        <h3>
+                            <span>Tax:</span>
+                            <span>${checkout?.tax.toFixed(2)}</span>
+                        </h3>
+                        <h3>
+                            <span>Total:</span>
+                            <span>${checkout?.total.toFixed(2)}</span>
+                        </h3>
+                    </div>
+
+                    <button className="checkout-button">
+                        🚀 Proceed to Checkout
+                    </button>
+                </div>
+            </div>
         </>
     );
 }

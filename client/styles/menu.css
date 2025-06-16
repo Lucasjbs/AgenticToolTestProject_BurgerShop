@@ -1,400 +1,647 @@
-
 :root {
-    --primary-color: #e67e39;
-    --primary-dark: #c15812;
-    --secondary-color: #9d4545;
-    --white: #ffffff;
-    --black: #000000;
-    --gray-light: #f1faee;
-    --gray-medium: #a8dadc;
-    --gray-dark: #1d3557;
-    --text-color: #333333;
-    --success-color: #2a9d8f;
-    --warning-color: #e9c46a;
+  --primary-color: #ff8c00;
+  --primary-dark: #e67e22;
+  --secondary-color: #ff6b35;
+  --white: #ffffff;
+  --black: #000000;
+  --gray-light: #f8f9fa;
+  --gray-medium: #dee2e6;
+  --gray-dark: #495057;
+  --text-color: #212529;
+  --success-color: #28a745;
+  --warning-color: #ffc107;
+  --danger-color: #dc3545;
+  --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.05);
+  --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.1);
+  --shadow-heavy: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* Main Menu Page */
+.menu-page {
+  margin: 3rem auto;
+  max-width: 1200px;
+  width: 90%;
+  background: linear-gradient(145deg, var(--white), var(--gray-light));
+  border-radius: 20px;
+  box-shadow: var(--shadow-heavy);
+  overflow: hidden;
+  position: relative;
+  animation: slideIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideIn {
+  from {
+      opacity: 0;
+      transform: translateY(30px);
   }
-  
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+/* Gradient Header */
+.menu-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  z-index: 1;
+}
+
+/* Page Title */
+.menu-title {
+  font-size: 3rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 2rem 0 1rem 0;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.menu-subtitle {
+  text-align: center;
+  color: var(--gray-dark);
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* Build-A-Burger Section */
+.build-a-burger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  background: linear-gradient(135deg, var(--white), var(--gray-light));
+  border-radius: 20px;
+  box-shadow: var(--shadow-medium);
+  border: 2px solid rgba(255, 140, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.build-a-burger::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 140, 0, 0.03) 0%, transparent 70%);
+  animation: rotate 10s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.build-a-burger:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-heavy);
+  border-color: var(--primary-color);
+}
+
+.build-a-burger img {
+  border-radius: 15px;
+  box-shadow: var(--shadow-medium);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.build-a-burger:hover img {
+  transform: scale(1.05);
+  box-shadow: 0 12px 35px rgba(255, 140, 0, 0.2);
+}
+
+.build-a-burger-button {
+  margin-top: 1.5rem;
+  padding: 15px 40px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.build-a-burger-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.build-a-burger-button:hover::before {
+  left: 100%;
+}
+
+.build-a-burger-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(255, 140, 0, 0.3);
+}
+
+.build-a-burger-button:active {
+  transform: translateY(-1px);
+}
+
+/* Menu Description */
+.menu-description {
+  margin: 2rem auto;
+  padding: 2rem;
+  max-width: 800px;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(255, 140, 0, 0.05), rgba(255, 107, 53, 0.05));
+  border-radius: 15px;
+  border: 1px solid rgba(255, 140, 0, 0.1);
+}
+
+.menu-description p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-color);
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Menu Categories */
+.menu-category {
+  margin: 3rem 0;
+  padding: 0 2rem;
+  position: relative;
+}
+
+.menu-category h2 {
+  font-size: 2.2rem;
+  color: var(--primary-color);
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.menu-category h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 2px;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.menu-category hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-color) 20%, transparent 100%);
+  margin: 1rem 0 2rem 0;
+  opacity: 0.4;
+}
+
+/* Menu Items Container */
+.menu-items-container {
+  position: relative;
+}
+
+/* Individual Menu Items */
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1rem 0;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, var(--white), var(--gray-light));
+  border-radius: 15px;
+  box-shadow: var(--shadow-light);
+  border: 1px solid rgba(255, 140, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s ease;
+}
+
+.menu-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-medium);
+  border-color: var(--primary-color);
+}
+
+.menu-item:hover::before {
+  transform: scaleY(1);
+}
+
+.menu-item a {
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: var(--text-color);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  flex: 1;
+  padding-right: 1rem;
+}
+
+.menu-item a:hover {
+  color: var(--primary-color);
+  transform: translateX(8px);
+}
+
+.menu-item-guide {
+  flex-grow: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gray-medium), transparent);
+  margin: 0 1.5rem;
+  opacity: 0.7;
+}
+
+.menu-item p {
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  font-weight: 700;
+  min-width: 80px;
+  text-align: right;
+  margin: 0 1rem 0 0;
+}
+
+/* Add Button */
+.menu-item button.menu-add-button {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-item button.menu-add-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.menu-item button.menu-add-button:hover::before {
+  left: 100%;
+}
+
+.menu-item button.menu-add-button:hover {
+  transform: scale(1.15);
+  box-shadow: 0 8px 25px rgba(255, 140, 0, 0.3);
+}
+
+.menu-item button.menu-add-button.added {
+  background: linear-gradient(135deg, var(--success-color), #20c997) !important;
+  transform: scale(1.1);
+  animation: pulse 0.6s ease;
+}
+
+.menu-item button.menu-add-button.added::after {
+  content: "Added!";
+  position: absolute;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  right: 50px;
+  background: linear-gradient(135deg, var(--success-color), #20c997);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  opacity: 0;
+  animation: fadeIn 0.4s 0.2s forwards;
+  box-shadow: var(--shadow-medium);
+  font-weight: 600;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1.1); }
+}
+
+@keyframes fadeIn {
+  from { 
+      opacity: 0; 
+      right: 35px;
+      transform: translateY(5px);
+  }
+  to { 
+      opacity: 1; 
+      right: 50px;
+      transform: translateY(0);
+  }
+}
+
+/* Build-A-Burger Overlay */
+.BAB-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInOverlay 0.3s ease-out;
+}
+
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.BAB-popup {
+  background: linear-gradient(145deg, var(--white), var(--gray-light));
+  width: 90%;
+  max-width: 900px;
+  max-height: 90vh;
+  border-radius: 20px;
+  box-shadow: var(--shadow-heavy);
+  position: relative;
+  overflow: hidden;
+  animation: slideInPopup 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideInPopup {
+  from { 
+      opacity: 0;
+      transform: scale(0.9) translateY(30px);
+  }
+  to { 
+      opacity: 1;
+      transform: scale(1) translateY(0);
+  }
+}
+
+.BAB-popup .close-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--gray-dark);
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-light);
+  z-index: 1001;
+}
+
+.BAB-popup .close-button:hover {
+  background: var(--primary-color);
+  color: white;
+  transform: scale(1.1);
+  box-shadow: var(--shadow-medium);
+}
+
+/* Menu Item Popup (for individual items) */
+.menu-item-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInOverlay 0.3s ease-out;
+}
+
+.menu-item-popup {
+  background: linear-gradient(145deg, var(--white), var(--gray-light));
+  width: 90%;
+  max-width: 600px;
+  max-height: 85vh;
+  text-align: center;
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: var(--shadow-heavy);
+  position: relative;
+  overflow-y: auto;
+  animation: slideInPopup 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.menu-item-popup .close-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--gray-dark);
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-light);
+}
+
+.menu-item-popup .close-button:hover {
+  background: var(--primary-color);
+  color: white;
+  transform: scale(1.1);
+  box-shadow: var(--shadow-medium);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
   .menu-page {
-    margin: 3rem auto;
-    max-width: 1000px;
-    width: 80%;
-    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.15);
-    border-radius: 20px;
-    background-color: var(--white);
-    padding: 2.5rem;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
+      width: 95%;
+      margin: 2rem auto;
   }
   
-  .menu-page::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 8px;
-    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  .menu-category {
+      padding: 0 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-page {
+      margin: 1.5rem auto;
+      width: 98%;
+      border-radius: 15px;
   }
   
   .menu-title {
-    font-size: 2.5rem;
-    text-align: center;
-    color: var(--primary-dark);
-    margin-bottom: 0.5rem;
-    font-weight: 800;
-    letter-spacing: 1px;
+      font-size: 2.5rem;
   }
   
   .menu-subtitle {
-    text-align: center;
-    color: var(--gray-dark);
-    font-size: 1.1rem;
-    margin-bottom: 2rem;
-    font-style: italic;
+      font-size: 1rem;
   }
   
-
+  .build-a-burger {
+      padding: 2rem;
+      margin: 2rem auto;
+  }
+  
+  .build-a-burger img {
+      width: 250px;
+      height: 250px;
+  }
+  
+  .build-a-burger-button {
+      padding: 12px 30px;
+      font-size: 1.1rem;
+  }
+  
   .menu-category {
-    margin-bottom: 3rem;
-    position: relative;
+      padding: 0 1rem;
   }
   
   .menu-category h2 {
-    margin: 3rem 0 1rem 0;
-    padding-left: 8%;
-    font-size: 1.8rem;
-    color: var(--primary-color);
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    position: relative;
-    display: inline-block;
+      font-size: 1.8rem;
   }
   
-  .menu-category h2::after {
-    content: '';
-    position: absolute;
-    bottom: -8px;
-    left: 8%;
-    width: 60px;
-    height: 4px;
-    background-color: var(--primary-color);
-    border-radius: 2px;
-  }
-  
-  .menu-category hr {
-    margin: 0.5rem 8% 2rem;
-    border: none;
-    height: 1px;
-    background: linear-gradient(90deg, var(--primary-color) 20%, transparent 100%);
-    opacity: 0.3;
-  }
-  
-
-  .menu-items-container {
-    position: relative;
-  }
-  
-
   .menu-item {
-    display: flex;
-    width: 90%;
-    margin: 0 auto 0.8rem;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem;
-    transition: all 0.3s ease;
-    border-radius: 12px;
-    position: relative;
-    overflow: hidden;
-    background-color: rgba(255, 255, 255, 0.7);
-    border: 1px solid rgba(0, 0, 0, 0.05);
-  }
-  
-  .menu-item:hover {
-    background-color: rgba(255, 255, 255, 0.95);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    border-color: var(--gray-medium);
-  }
-  
-  .menu-item::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 4px;
-    height: 100%;
-    background-color: var(--primary-color);
-    transform: scaleY(0);
-    transform-origin: bottom;
-    transition: transform 0.3s ease;
-  }
-  
-  .menu-item:hover::before {
-    transform: scaleY(1);
-  }
-  
-  .menu-item-guide {
-    height: 1px;
-    margin: 0 1.5rem;
-    flex-grow: 1;
-    border: 1px dashed var(--gray-medium);
-    opacity: 0.7;
+      padding: 1rem;
+      margin: 0.8rem 0;
   }
   
   .menu-item a {
-    cursor: pointer;
-    font-size: 1.15rem;
-    color: var(--text-color);
-    font-weight: 600;
-    min-width: 45%;
-    transition: all 0.3s ease;
-    text-decoration: none;
-    position: relative;
-    padding-left: 1rem;
-  }
-  
-  .menu-item a:hover {
-    color: var(--primary-color);
-    transform: translateX(5px);
+      font-size: 1.1rem;
   }
   
   .menu-item p {
-    font-size: 1.15rem;
-    color: var(--text-color);
-    font-weight: 700;
-    min-width: 80px;
-    text-align: right;
-    margin-right: 1rem;
+      font-size: 1.1rem;
   }
   
+  .BAB-popup {
+      width: 95%;
+      max-height: 95vh;
+  }
+  
+  .menu-item-popup {
+      width: 95%;
+      padding: 2rem;
+  }
+}
 
+@media (max-width: 480px) {
+  .menu-title {
+      font-size: 2rem;
+  }
+  
+  .build-a-burger {
+      padding: 1.5rem;
+  }
+  
+  .build-a-burger img {
+      width: 200px;
+      height: 200px;
+  }
+  
+  .menu-item {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1rem;
+  }
+  
+  .menu-item a {
+      margin-bottom: 0.5rem;
+      padding-right: 0;
+  }
+  
+  .menu-item-guide {
+      display: none;
+  }
+  
+  .menu-item p {
+      text-align: left;
+      margin: 0.5rem 0;
+  }
+  
   .menu-item button.menu-add-button {
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    border-radius: 50%;
-    width: 38px;
-    height: 38px;
-    font-size: 1.3rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    z-index: 1;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  }
-  
-  .menu-item button.menu-add-button:hover {
-    background-color: var(--primary-dark);
-    transform: scale(1.1);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  }
-  
-
-  .menu-item button.menu-add-button.added {
-    background-color: var(--success-color);
-    transform: scale(1.1);
-    animation: pulse 0.5s ease;
+      align-self: flex-end;
+      margin-top: 0.5rem;
   }
   
   .menu-item button.menu-add-button.added::after {
-    content: "Added!";
-    position: absolute;
-    white-space: nowrap;
-    font-size: 0.85rem;
-    right: 45px;
-    background-color: var(--success-color);
-    color: white;
-    padding: 4px 10px;
-    border-radius: 12px;
-    opacity: 0;
-    animation: fadeIn 0.3s 0.2s forwards;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      right: 45px;
+      font-size: 0.8rem;
+      padding: 4px 8px;
   }
-  
-  @keyframes pulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.2); }
-    100% { transform: scale(1.1); }
-  }
-  
-  @keyframes fadeIn {
-    from { opacity: 0; right: 30px; }
-    to { opacity: 1; right: 45px; }
-  }
-  
+}
 
-  .menu-item-overlay, .BAB-overlay {
-    z-index: 1000;
-    background-color: rgba(0, 0, 0, 0.7);
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    backdrop-filter: blur(5px);
-    opacity: 0;
-    animation: fadeInOverlay 0.3s forwards;
-  }
-  
-  @keyframes fadeInOverlay {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  
-  .menu-item-popup, .BAB-popup {
-    z-index: 1001;
-    background-color: var(--white);
-    width: 60%;
-    max-width: 700px;
-    min-width: 300px;
-    text-align: center;
-    padding: 2.5rem;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    position: relative;
-    max-height: 85vh;
-    overflow-y: auto;
-    transform: translateY(20px);
-    animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-  }
-  
-  @keyframes slideUp {
-    from { transform: translateY(20px); opacity: 0.8; }
-    to { transform: translateY(0); opacity: 1; }
-  }
-  
-  .menu-item-popup .close-button {
-    position: absolute;
-    top: 1.2rem;
-    right: 1.2rem;
-    background: none;
-    border: none;
-    font-size: 2rem;
-    cursor: pointer;
-    color: var(--gray-dark);
-    transition: all 0.3s ease;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    padding: 0;
-    line-height: 1;
-  }
-  
-  .menu-item-popup .close-button:hover {
-    color: var(--primary-color);
-    background-color: rgba(0, 0, 0, 0.05);
-  }
-  
-  /* Responsive Design */
-  @media (max-width: 1200px) {
-    .menu-page {
-      width: 90%;
-    }
-  }
-  
-  @media (max-width: 950px) {
-    .menu-page {
-      margin: 2rem auto;
-      padding: 1.5rem;
-      border-radius: 12px;
-      width: 95%;
-    }
-    
-    .menu-title {
-      font-size: 2.2rem;
-    }
-    
-    .menu-category h2 {
-      padding-left: 5%;
-      font-size: 1.6rem;
-    }
-    
-    .menu-category h2::after {
-      left: 5%;
-    }
-    
-    .menu-category hr {
-      margin-left: 5%;
-      margin-right: 5%;
-    }
-    
-    .menu-item {
-      width: 95%;
-      padding: 0.8rem;
-    }
-    
-    .menu-item a {
-      font-size: 1.05rem;
-    }
-    
-    .menu-item p {
-      font-size: 1.05rem;
-    }
-    
-    .menu-item-popup {
-      width: 85%;
-      padding: 1.8rem;
-    }
-  }
-  
-  @media (max-width: 600px) {
-    .menu-page {
-      margin: 1.5rem auto;
-      padding: 1rem;
-      width: 95%;
-    }
-    
-    .menu-title {
-      font-size: 1.8rem;
-    }
-    
-    .menu-subtitle {
-      font-size: 0.95rem;
-    }
-    
-    .menu-item {
-      flex-wrap: wrap;
-      padding: 0.8rem 0.5rem;
-    }
-    
-    .menu-item a {
-      min-width: 100%;
-      margin-bottom: 0.5rem;
-      padding-left: 0;
-    }
-    
-    .menu-item-guide {
-      display: none;
-    }
-    
-    .menu-item p {
-      text-align: left;
-      margin-left: 0.5rem;
-      margin-right: auto;
-    }
-    
-    .menu-item button.menu-add-button {
-      margin-left: auto;
-    }
-    
-    .menu-item button.menu-add-button.added::after {
-      right: 40px;
-      font-size: 0.7rem;
-      padding: 3px 6px;
-    }
-  }
-  
-  .spacer {
-    height: 2rem;
-  }
+.spacer {
+  height: 2rem;
+}
