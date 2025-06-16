@@ -645,3 +645,264 @@
 .spacer {
   height: 2rem;
 }
+
+
+/* Page Title - Today's Offerings */
+.page-title {
+  font-size: 3rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 2rem 0 1rem 0;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  padding: 1rem 0;
+}
+
+.page-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 4px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 2px;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* Responsive for page title */
+@media (max-width: 760px) {
+  .page-title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 2rem;
+  }
+}
+
+
+
+/* Chef Recommendation Section */
+.chef-recommendation {
+  margin: 3rem auto;
+  padding: 2.5rem;
+  max-width: 1200px;
+  background: linear-gradient(135deg, var(--white), var(--gray-light));
+  border-radius: 20px;
+  box-shadow: var(--shadow-medium);
+  border: 2px solid rgba(255, 140, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.chef-recommendation::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 140, 0, 0.03) 0%, transparent 70%);
+  animation: rotate 10s linear infinite;
+  pointer-events: none;
+}
+
+.chef-recommendation h2 {
+  font-size: 2.2rem;
+  color: var(--primary-color);
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  z-index: 2;
+}
+
+.chef-recommendation h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 2px;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.chef-recommendation-items {
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  align-items: stretch;
+  position: relative;
+  z-index: 2;
+}
+
+.chef-recommendation-item {
+  flex: 1;
+  background: linear-gradient(135deg, var(--white), var(--gray-light));
+  border-radius: 15px;
+  box-shadow: var(--shadow-light);
+  border: 1px solid rgba(255, 140, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.chef-recommendation-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s ease;
+}
+
+.chef-recommendation-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-medium);
+  border-color: var(--primary-color);
+}
+
+.chef-recommendation-item:hover::before {
+  transform: scaleY(1);
+}
+
+.chef-recommendation-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 15px 15px 0 0;
+  transition: all 0.3s ease;
+}
+
+.chef-recommendation-item:hover img {
+  transform: scale(1.05);
+}
+
+.chef-recommendation-content {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.chef-recommendation-content h3 {
+  font-size: 1.3rem;
+  color: var(--text-color);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.chef-recommendation-item:hover .chef-recommendation-content h3 {
+  color: var(--primary-color);
+}
+
+.chef-recommendation-content p {
+  font-size: 1.1rem;
+  color: var(--primary-color);
+  font-weight: 700;
+  margin: 0.5rem 0 1rem 0;
+}
+
+.chef-recommendation-add-button {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 10px 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-light);
+}
+
+.chef-recommendation-add-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.chef-recommendation-add-button:hover::before {
+  left: 100%;
+}
+
+.chef-recommendation-add-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 140, 0, 0.3);
+}
+
+.chef-recommendation-add-button.added {
+  background: linear-gradient(135deg, var(--success-color), #20c997) !important;
+  animation: pulse 0.6s ease;
+}
+
+/* Responsive Design for Chef Recommendations */
+@media (max-width: 768px) {
+  .chef-recommendation {
+    padding: 2rem;
+    margin: 2rem auto;
+  }
+  
+  .chef-recommendation h2 {
+    font-size: 1.8rem;
+  }
+  
+  .chef-recommendation-items {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .chef-recommendation-item img {
+    height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chef-recommendation {
+    padding: 1.5rem;
+  }
+  
+  .chef-recommendation h2 {
+    font-size: 1.6rem;
+  }
+  
+  .chef-recommendation-item img {
+    height: 160px;
+  }
+  
+  .chef-recommendation-content {
+    padding: 1rem;
+  }
+}
