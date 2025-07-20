@@ -15,7 +15,7 @@ function Menu() {
   return(
       <>
           <div className="menu-page">
-            <PageTitle title="Menu"/>
+            <PageTitle title="Today's Offerings"/>
             <BuildABurger imageSrc="/baburg.jpg"
                           imageAlt="Build your own burger"
                           buttonLabel="Build-A-Burger"

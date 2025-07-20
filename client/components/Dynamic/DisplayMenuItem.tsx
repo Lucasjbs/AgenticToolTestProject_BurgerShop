@@ -1,5 +1,5 @@
-
 import { ChangeEvent, useState, useEffect } from "react";
+import "../../styles/IngredientsMenu.css";
 
 // interfaces for saving checkout
 interface Ingredient {
@@ -55,7 +55,7 @@ interface ICheckedIngredients {
     checked: boolean;
 }
 
-function DisplayMenuItem(menuItem: {
+interface DisplayMenuItemProps {
     id: number;
     name: string;
     price: number;
@@ -63,8 +63,11 @@ function DisplayMenuItem(menuItem: {
     description: string;
     ingredients: number[];
     image?: string;
-}) {
-    const [ingredientNames, setIngredientNames] = useState<string[]>([]);
+    onClose?: () => void;
+}
+
+function DisplayMenuItem(menuItem: DisplayMenuItemProps) {
+    const [ingredientData, setIngredientData] = useState<IIngredient[]>([]);
     const [checkedIngredients, setCheckedIngredients] = useState<ICheckedIngredients[]>(
         menuItem.ingredients.map(id => ({ ingredient_id: id, checked: true }))
     );
@@ -73,15 +76,14 @@ function DisplayMenuItem(menuItem: {
     useEffect(() => {
         const fetchIngredients = async () => {
             try {
-                const names: string[] = [];
-                for (const ingredientId of menuItem.ingredients) {
-                    const response = await fetch(
-                        "http://localhost:8080/api/ingredients/" + ingredientId
-                    );
-                    const data: IIngredient = await response.json();
-                    names.push(data.name);
-                }
-                setIngredientNames(names);
+                const ingredientPostBody = { ids: menuItem.ingredients };
+                const response = await fetch("http://localhost:8080/api/ingredients/by-ids", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(ingredientPostBody),
+                });
+                const data: IIngredient[] = await response.json();
+                setIngredientData(data);
             } catch (error) {
                 console.log("Error fetching ingredients:", error);
             }
@@ -115,9 +117,12 @@ function DisplayMenuItem(menuItem: {
         fetchCheckout();
     }, []);
 
-    const handleChange = (index: number) => (event: ChangeEvent<HTMLInputElement>) => {
-        const newChecked = [...checkedIngredients];
-        newChecked[index].checked = event.target.checked;
+    const handleChange = (ingredientId: number) => (event: ChangeEvent<HTMLInputElement>) => {
+        const newChecked = checkedIngredients.map(item => 
+            item.ingredient_id === ingredientId 
+                ? { ...item, checked: event.target.checked }
+                : item
+        );
         setCheckedIngredients(newChecked);
     };
 
@@ -166,6 +171,11 @@ function DisplayMenuItem(menuItem: {
                 return updatedCheckout;
             });
 
+            // Close the modal after adding
+            if (menuItem.onClose) {
+                menuItem.onClose();
+            }
+
         } catch (error) {
             console.log("Error fetching burger:", error);
         }
@@ -206,28 +216,97 @@ function DisplayMenuItem(menuItem: {
         }
     }
 
+    // Handle overlay click to close modal
+    const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
+        if (e.target === e.currentTarget && menuItem.onClose) {
+            menuItem.onClose();
+        }
+    };
+
+    // Calculate removed ingredients and price adjustment
+    const removedIngredients = ingredientData.filter(ingredient => {
+        const match = checkedIngredients.find(ci => ci.ingredient_id === ingredient.id);
+        return match && !match.checked;
+    });
+
+    const priceAdjustment = removedIngredients.reduce((total, ingredient) => total - ingredient.price, 0);
+
     return (
-        <>
-            <h2>{menuItem.name}</h2>
-            <div>
-                {menuItem.ingredients.map((ingredient, index) => (
-                    <div key={ingredient}>
-                        <input
-                            type="checkbox"
-                            id={ingredient.toString()}
-                            checked={checkedIngredients[index]?.checked}
-                            onChange={handleChange(index)}
-                        />
-                        <label htmlFor={ingredient.toString()}>
-                            {ingredientNames[index]}
-                        </label>
+        <div className="ingredients-overlay" onClick={handleOverlayClick}>
+            <div className="ingredients-menu">
+                <div className="ingredients-header">
+                    <div>
+                        <h2>Customize Your Order</h2>
+                        <div className="burger-name">{menuItem.name}</div>
                     </div>
-                ))}
+                    <button className="ingredients-close-button" onClick={menuItem.onClose}>×</button>
+                </div>
+
+                <div className="ingredients-content">
+                    <div className="ingredients-instructions">
+                        <p>Toggle ingredients on/off to customize your {menuItem.name}. Removed ingredients will reduce the price.</p>
+                    </div>
+
+                    {ingredientData.length > 0 ? (
+                        <div className="ingredients-list">
+                            {ingredientData.map((ingredient) => {
+                                const checkedItem = checkedIngredients.find(ci => ci.ingredient_id === ingredient.id);
+                                const isChecked = checkedItem?.checked ?? true;
+                                
+                                return (
+                                    <div key={ingredient.id} className={`ingredient-item ${!isChecked ? 'disabled' : ''}`}>
+                                        <div className="ingredient-info">
+                                            <div className="ingredient-name">{ingredient.name}</div>
+                                            <div className={`ingredient-price ${ingredient.price > 0 ? 'extra-cost' : ''}`}>
+                                                {ingredient.price > 0 ? `+$${ingredient.price.toFixed(2)}` : 'Included'}
+                                            </div>
+                                        </div>
+                                        <label className="ingredient-toggle">
+                                            <input
+                                                type="checkbox"
+                                                checked={isChecked}
+                                                onChange={handleChange(ingredient.id)}
+                                            />
+                                            <span className="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    ) : (
+                        <div className="ingredients-empty">
+                            <h3>Loading ingredients...</h3>
+                            <p>Please wait while we load the ingredient options.</p>
+                        </div>
+                    )}
+
+                    {removedIngredients.length > 0 && (
+                        <div className="ingredients-summary">
+                            <h4>Removed Ingredients:</h4>
+                            <ul className="removed-ingredients-list">
+                                {removedIngredients.map(ingredient => (
+                                    <li key={ingredient.id}>{ingredient.name}</li>
+                                ))}
+                            </ul>
+                            {priceAdjustment !== 0 && (
+                                <div className={`price-adjustment ${priceAdjustment > 0 ? 'positive' : 'negative'}`}>
+                                    Price adjustment: {priceAdjustment > 0 ? '+' : ''}${priceAdjustment.toFixed(2)}
+                                </div>
+                            )}
+                        </div>
+                    )}
+
+                    <div className="ingredients-actions">
+                        <button className="cancel-btn" onClick={menuItem.onClose}>
+                            Cancel
+                        </button>
+                        <button className="add-to-cart-btn" onClick={() => addItem(menuItem.id)}>
+                            Add to Cart - ${(menuItem.price + priceAdjustment).toFixed(2)}
+                        </button>
+                    </div>
+                </div>
             </div>
-            {menuItem.image && <img src={menuItem.image} alt={menuItem.name} />}
-            <p>{menuItem.description}</p>
-            <button onClick={() => addItem(menuItem.id)}>Add to Cart</button>
-        </>
+        </div>
     );
 }
 

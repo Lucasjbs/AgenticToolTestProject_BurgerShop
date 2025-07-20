@@ -9,11 +9,11 @@ function BuildABurger(bab: {imageSrc : string,
 
     const [showBABOverlay, setBABOverlay] = useState(false);
     
-    const displayBAB = (event: React.MouseEvent) => {
+    const displayBAB = () => {
         setBABOverlay(true);  
     };
 
-    const closeBAB = (event: React.MouseEvent) => {
+    const closeBAB = () => {
         setBABOverlay(false);  
     };
 
@@ -36,10 +36,10 @@ function BuildABurger(bab: {imageSrc : string,
             </div>
 
             {showBABOverlay && 
-                <div className="BAB-overlay">
-                    <div className="BAB-popup">
-                        <DisplayBABMenu/>
-                        <button className="close-button" onClick={closeBAB}>x</button>
+                <div className="BAB-overlay" onClick={closeBAB}>
+                    <div className="BAB-popup" onClick={(e) => e.stopPropagation()}>
+                        <DisplayBABMenu onClose={closeBAB}/>
+                        <button className="close-button" onClick={closeBAB}>×</button>
                     </div>
                 </div>
             }

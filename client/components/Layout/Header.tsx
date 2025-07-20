@@ -9,6 +9,7 @@ import ShoppingCart from "../Overlays/ShoppingCart";
 function Header() {
   const [showCartOverlay, setCartOverlay] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
   const pathname = usePathname();
 
   // Add scroll effect
@@ -23,6 +24,10 @@ function Header() {
   const displayCart = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     setCartOverlay(!showCartOverlay);  
+  };
+
+  const handleCartCountChange = (count: number) => {
+    setCartCount(count);
   };
 
   // Function to check if a link is active
@@ -77,7 +82,9 @@ function Header() {
                   <circle cx="20" cy="21" r="1"></circle>
                   <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
                 </svg>
-                <span className="cart-badge">0</span>
+                {cartCount > 0 && (
+                  <span className="cart-badge">{cartCount}</span>
+                )}
               </div>
             </button>
           </nav>
@@ -86,7 +93,10 @@ function Header() {
 
       {/* Shopping Cart - renders when showCartOverlay is true */}
       {showCartOverlay && (
-        <ShoppingCart onClose={() => setCartOverlay(false)} />
+        <ShoppingCart 
+          onClose={() => setCartOverlay(false)}
+          onCartCountChange={handleCartCountChange}
+        />
       )}
     </>
   )

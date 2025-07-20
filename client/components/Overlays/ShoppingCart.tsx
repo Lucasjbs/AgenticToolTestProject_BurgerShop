@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import "../../styles/ShoppingCart.css";
 
 interface Ingredient {
@@ -33,11 +34,23 @@ interface SavedItem {
 }
 
 interface ShoppingCartProps {
-    onClose: () => void;
+    onClose?: () => void;
+    isCheckoutPage?: boolean;
+    onCartCountChange?: (count: number) => void; // New prop for cart count callback
 }
 
-function ShoppingCart({ onClose }: ShoppingCartProps) {
+function ShoppingCart({ onClose, isCheckoutPage = false, onCartCountChange }: ShoppingCartProps) {
     const [checkout, setCheckout] = useState<CheckoutData | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
+    const router = useRouter();
+
+    // Update cart count whenever checkout changes
+    useEffect(() => {
+        if (checkout && onCartCountChange) {
+            const itemCount = checkout.checkout_line_items.length;
+            onCartCountChange(itemCount);
+        }
+    }, [checkout, onCartCountChange]);
 
     // removing items from cart
     async function removeItem(indexToRemove: number) {
@@ -72,8 +85,6 @@ function ShoppingCart({ onClose }: ShoppingCartProps) {
                 "checkout_data": savedItems
             }
 
-            //console.log(postBody);
-
             const response = await fetch("http://localhost:8080/api/checkout/save-order", {
                 method: "POST",
                 headers: {
@@ -96,6 +107,7 @@ function ShoppingCart({ onClose }: ShoppingCartProps) {
     useEffect(() => {
         async function fetchCheckout() {
             try {
+                setIsLoading(true);
                 const response = await fetch("http://localhost:8080/api/checkout/get-by-token", {
                 method: "GET",
                 headers: {
@@ -117,6 +129,8 @@ function ShoppingCart({ onClose }: ShoppingCartProps) {
                 
             } catch (error) {
                 console.error("Error:", error);
+            } finally {
+                setIsLoading(false);
             }
         }
 
@@ -125,7 +139,7 @@ function ShoppingCart({ onClose }: ShoppingCartProps) {
 
     
     const handleOverlayClick = (e: React.MouseEvent) => {
-        if (e.target === e.currentTarget) {
+        if (e.target === e.currentTarget && onClose) {
             console.log("Overlay clicked, closing cart");
             onClose();
         }
@@ -135,7 +149,22 @@ function ShoppingCart({ onClose }: ShoppingCartProps) {
         e.preventDefault();
         e.stopPropagation();
         console.log("Close button clicked");
-        onClose();
+        if (onClose) {
+            onClose();
+        }
+    };
+
+    const handleProceedToCheckout = () => {
+        if (!checkout || checkout.checkout_line_items.length === 0) {
+            alert("Your cart is empty!");
+            return;
+        }
+        
+        // Navigate to recommended add-ons page
+        router.push('/recommended');
+        if (onClose) {
+            onClose();
+        }
     };
     
 
@@ -169,6 +198,94 @@ function ShoppingCart({ onClose }: ShoppingCartProps) {
         return tax;
     }
 
+    // Get cart item count
+    const getCartItemCount = () => {
+        return checkout?.checkout_line_items.length || 0;
+    };
+
+    if (isLoading) {
+        return (
+            <div className={isCheckoutPage ? "shopping-cart-embedded" : "shopping-cart-overlay"}>
+                <div className="shopping-cart">
+                    <div className="loading">Loading cart...</div>
+                </div>
+            </div>
+        );
+    }
+
+    // For checkout page - embedded view
+    if (isCheckoutPage) {
+        return (
+            <div className="shopping-cart-embedded">
+                <div className="cart-header">
+                    <h2>🛒 Order Summary</h2>
+                </div>
+                
+                <div className="cart-content">
+                    <div className="headers">
+                        <h3>Item</h3>
+                        <h3>Price</h3>
+                    </div>
+
+                    {checkout?.checkout_line_items.length === 0 ? (
+                        <p>Your cart is empty</p>
+                    ) : (
+                        checkout?.checkout_line_items.map((item, index) => (
+                            <div key={`${item.burger_id}-${index}`} style={{ marginBottom: "1rem" }}>
+                                <div className="order-item"> 
+                                    <p>{item.burger_name}</p>
+                                    <div className="shopping-cart-guide"></div>
+                                    {item.burger_id !== 8 && (
+                                        <p>Price: ${item.price.toFixed(2)}</p>
+                                    )}
+                                    {item.burger_id === 8 && (
+                                        <p>Price: ${calcBABTotal(item).toFixed(2)}</p>
+                                    )}
+                                </div>
+
+                                {item.removed_ingredients.length > 0 && item.burger_id !== 8 && (
+                                    <div>
+                                        <ul style={{ marginTop: 0 }}>
+                                            {item.removed_ingredients.map((ing) => (
+                                                <li key={ing.ingredient_id}>- {ing.ingredient_name}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
+
+                                {item.burger_id === 8 && (
+                                    <div>
+                                        <ul style={{ marginTop: 0 }}>
+                                            {item.ingredient_list.map((ing) => (
+                                                <li key={ing.ingredient_id}>+ {ing.ingredient_name}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
+                            </div>
+                        ))
+                    )}
+
+                    <div className="total-section">
+                        <h3>
+                            <span>Sub-Total:</span>
+                            <span>${checkout?.subtotal.toFixed(2)}</span>
+                        </h3>
+                        <h3>
+                            <span>Tax:</span>
+                            <span>${checkout?.tax.toFixed(2)}</span>
+                        </h3>
+                        <h3>
+                            <span>Total:</span>
+                            <span>${checkout?.total.toFixed(2)}</span>
+                        </h3>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
+    // For overlay view (normal cart)
     return (
         <>
             <div className="cart-overlay" onClick={handleOverlayClick}></div>
@@ -197,42 +314,45 @@ function ShoppingCart({ onClose }: ShoppingCartProps) {
                         <h3>Price</h3>
                     </div>
 
-            {checkout?.checkout_line_items.map((item, index) => (
-            <div key={item.burger_id} style={{ marginBottom: "1rem" }}>
-                <div className="order-item"> 
-                    <p>{item.burger_name}</p>
-                    <div className="shopping-cart-guide"></div>
-                    {item.burger_id !== 8 && (
-                        <p>Price: ${item.price.toFixed(2)}</p>
-                    )}
-                    {item.burger_id === 8 && (
-                        <p>Price: ${calcBABTotal(item).toFixed(2)}</p>
-                        
-                    )}
-                    <button onClick={() => removeItem(index)} data-id={index}>-</button>
-                </div>
+                    {checkout?.checkout_line_items.length === 0 ? (
+                        <p>Your cart is empty</p>
+                    ) : (
+                        checkout?.checkout_line_items.map((item, index) => (
+                            <div key={`${item.burger_id}-${index}`} style={{ marginBottom: "1rem" }}>
+                                <div className="order-item"> 
+                                    <p>{item.burger_name}</p>
+                                    <div className="shopping-cart-guide"></div>
+                                    {item.burger_id !== 8 && (
+                                        <p>Price: ${item.price.toFixed(2)}</p>
+                                    )}
+                                    {item.burger_id === 8 && (
+                                        <p>Price: ${calcBABTotal(item).toFixed(2)}</p>
+                                    )}
+                                    <button onClick={() => removeItem(index)} data-id={index}>-</button>
+                                </div>
 
-                {item.removed_ingredients.length > 0  && item.burger_id !== 8 && (
-                <div>
-                    <ul style={{ marginTop: 0 }}>
-                    {item.removed_ingredients.map((ing) => (
-                        <li key={ing.ingredient_id}>- {ing.ingredient_name}</li>
-                    ))}
-                    </ul>
-                </div>
-                )}
+                                {item.removed_ingredients.length > 0 && item.burger_id !== 8 && (
+                                    <div>
+                                        <ul style={{ marginTop: 0 }}>
+                                            {item.removed_ingredients.map((ing) => (
+                                                <li key={ing.ingredient_id}>- {ing.ingredient_name}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
 
-                {item.burger_id === 8 && (
-                <div>
-                    <ul style={{ marginTop: 0 }}>
-                    {item.ingredient_list.map((ing) => (
-                        <li key={ing.ingredient_id}>+ {ing.ingredient_name}</li>
-                    ))}
-                    </ul>
-                </div>
-                )}
-            </div>
-            ))}
+                                {item.burger_id === 8 && (
+                                    <div>
+                                        <ul style={{ marginTop: 0 }}>
+                                            {item.ingredient_list.map((ing) => (
+                                                <li key={ing.ingredient_id}>+ {ing.ingredient_name}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
+                            </div>
+                        ))
+                    )}
 
                     <div className="total-section">
                         <h3>
@@ -249,7 +369,11 @@ function ShoppingCart({ onClose }: ShoppingCartProps) {
                         </h3>
                     </div>
 
-                    <button className="checkout-button">
+                    <button 
+                        className="checkout-button" 
+                        onClick={handleProceedToCheckout}
+                        disabled={!checkout || checkout.checkout_line_items.length === 0}
+                    >
                         🚀 Proceed to Checkout
                     </button>
                 </div>

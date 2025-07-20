@@ -48,12 +48,12 @@ const DisplayMenu: React.FC = () => {
   const [clickedItem, setClickedItem] = useState<IMenuItem | undefined>();
   const [showMenuItemOverlay, setMenuItemOverlay] = useState(false);
   const [checkout, setCheckout] = useState<CheckoutData | null>(null);
-  const [recentlyAdded, setRecentlyAdded] = useState<number[]>([]); // Fixed: Moved state here
+  const [recentlyAdded, setRecentlyAdded] = useState<number[]>([]);
 
-  const closeMenuItemOverlay = (event: React.MouseEvent) => {
+  const closeMenuItemOverlay = () => {
     setMenuItemOverlay(false);
+    setClickedItem(undefined);
   };
-
 
   const displayMenuItem = (event: React.MouseEvent<HTMLAnchorElement>) => {
     const itemID = Number(event.currentTarget.id);
@@ -247,8 +247,8 @@ const DisplayMenu: React.FC = () => {
               description={clickedItem.description}
               ingredients={clickedItem.ingredients}
               image={clickedItem?.image}
+              onClose={closeMenuItemOverlay}
             />
-            <button className="close-button" onClick={closeMenuItemOverlay}>×</button>
           </div>
         </div>
       }

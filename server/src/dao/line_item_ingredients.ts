@@ -7,7 +7,6 @@ export async function saveLineItemIngredients(line_item_ids: number[], ingredien
   
   const values: any[] = [];
 
-  // Build array of values: [lineItemId, ingredientId]
   line_item_ids.forEach((lineItemId, index) => {
     const ingredients = ingredient_ids[index];
     ingredients.forEach(ingredientId => {
@@ -15,7 +14,7 @@ export async function saveLineItemIngredients(line_item_ids: number[], ingredien
     });
   });
 
-  // Build placeholders for each (line_item_id, ingredient_id)
+
   const placeholders = values.map(() => '(?, ?)').join(', ');
 
   await connection.query(
@@ -24,13 +23,14 @@ export async function saveLineItemIngredients(line_item_ids: number[], ingredien
   );
 }
 
-  export async function getLineItemIngredients(line_item_ids: number[]): Promise<ILineItemIngredient[]> {
-    const placeholders = line_item_ids.map(() => '?').join(', ');
+export async function getLineItemIngredients(line_item_ids: number[]): Promise<ILineItemIngredient[]> {
+  if (line_item_ids.length === 0) return [];
 
-    const [rows] = await connection.query<ILineItemIngredient[]>(
-      `SELECT * FROM line_item_ingredients WHERE line_item_id IN (${placeholders})`, 
-      line_item_ids
-    );
+  // alternative approach that works better with MySQL2
+  const [rows] = await connection.query<RowDataPacket[] & ILineItemIngredient[]>(
+    `SELECT * FROM line_item_ingredients WHERE line_item_id IN (?)`,
+    [line_item_ids]
+  );
 
-    return rows;
-  }
+  return rows;
+}

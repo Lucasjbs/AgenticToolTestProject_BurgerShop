@@ -1,5 +1,6 @@
-
 import { ChangeEvent, useState, useEffect } from "react";
+import "../../styles/BuildABurger.css";
+
 
 // interfaces for saving checkout
 interface Ingredient {
@@ -55,7 +56,11 @@ interface ICheckedIngredients {
     checked: boolean;
 }
 
-function DisplayBABMenu() {
+interface DisplayBABMenuProps {
+    onClose?: () => void;
+}
+
+function DisplayBABMenu({ onClose }: DisplayBABMenuProps) {
     const [ingredientData, setingredientData] = useState<IIngredient[]>([]);
     const [checkout, setCheckout] = useState<CheckoutData | null>(null);
     const [checkedIngredients, setCheckedIngredients] = useState<ICheckedIngredients[]>([]);
@@ -68,8 +73,6 @@ function DisplayBABMenu() {
             let response;
 
             try {
-
-
                 do {
                     response = await fetch(`http://localhost:8080/api/ingredients/${acc}`);
 
@@ -81,15 +84,11 @@ function DisplayBABMenu() {
                     acc++;
                 } while (true);
 
-                
-
-
             } catch (error) {
                 console.log("Error fetching ingredients:", error);
             }
 
             setingredientData(ingredientList);
-
         };
 
         fetchIngredients();
@@ -105,29 +104,29 @@ function DisplayBABMenu() {
     }, [ingredientData]);
 
     //get and store order
-        useEffect(() => {
-            async function fetchCheckout() {
-                try {
-                    const response = await fetch("http://localhost:8080/api/checkout/get-by-token", {
-                    method: "GET",
-                    headers: {
-                        "user_token": "34n1r#9tokeng",
-                    },
-                    });
-    
-                    if (!response.ok) {
-                    throw new Error("Failed to fetch checkout data");
-                    }
-    
-                    const data: CheckoutData = await response.json();
-                    setCheckout(data);
-                } catch (error) {
-                    console.error("Error:", error);
+    useEffect(() => {
+        async function fetchCheckout() {
+            try {
+                const response = await fetch("http://localhost:8080/api/checkout/get-by-token", {
+                method: "GET",
+                headers: {
+                    "user_token": "34n1r#9tokeng",
+                },
+                });
+
+                if (!response.ok) {
+                throw new Error("Failed to fetch checkout data");
                 }
+
+                const data: CheckoutData = await response.json();
+                setCheckout(data);
+            } catch (error) {
+                console.error("Error:", error);
             }
-    
-            fetchCheckout();
-        }, []);
+        }
+
+        fetchCheckout();
+    }, []);
 
     const handleChange = (index: number) => (event: ChangeEvent<HTMLInputElement>) => {
         const newChecked = [...checkedIngredients];
@@ -180,12 +179,17 @@ function DisplayBABMenu() {
                 return updatedCheckout;
             });
 
+            // Close the modal after adding
+            if (onClose) {
+                onClose();
+            }
+
         } catch (error) {
             console.log("Error fetching burger:", error);
         }
     }
 
-        async function saveCheckout(updatedCheckout: CheckoutData) {
+    async function saveCheckout(updatedCheckout: CheckoutData) {
         const savedItems: SavedItem[] = updatedCheckout.checkout_line_items.map(burger => ({
             burger_id: burger.burger_id,
             ingredient_list: burger.ingredient_list
@@ -220,27 +224,80 @@ function DisplayBABMenu() {
         }
     }
 
+    // Calculate total price
+    const selectedIngredients = checkedIngredients.filter(ing => ing.checked);
+    const totalPrice = selectedIngredients.reduce((total, checkedIng) => {
+        const ingredient = ingredientData.find(ing => ing.id === checkedIng.ingredient_id);
+        return total + (ingredient?.price || 0);
+    }, 0);
+
     return (
-        <>
-            <h2>Build-A-Burger</h2>
-            <div>
-                {ingredientData.map((ingredient, index) => (
-                    <div key={ingredient.id}>
-                        <input
-                            type="checkbox"
-                            id={`ingredient-${ingredient.id}`}
-                            checked={checkedIngredients[index]?.checked ?? true}
-                            onChange={handleChange(index)}
-                        />
-                        <label htmlFor={`ingredient-${ingredient.id}`}>
-                            {ingredient.name} (${ingredient.price.toFixed(2)})
-                        </label>
-                    </div>
-                ))}
-                
+        <div className="bab-container">
+            <div className="bab-header">
+                <h2>Build-A-Burger</h2>
+                <p className="bab-subtitle">Create your perfect burger by selecting ingredients</p>
             </div>
-            <button onClick={addItem}>Add to Cart</button>
-        </>
+            
+            <div className="bab-content">
+                <div className="bab-instructions">
+                    <p>Select the ingredients you want to add to your custom burger. Each ingredient will be added to your total price.</p>
+                </div>
+
+                <div className="bab-ingredients-grid">
+                    {ingredientData.map((ingredient, index) => (
+                        <div key={ingredient.id} className={`bab-ingredient-card ${checkedIngredients[index]?.checked ? 'selected' : ''}`}>
+                            <div className="bab-ingredient-info">
+                                <h3 className="bab-ingredient-name">{ingredient.name}</h3>
+                                <p className="bab-ingredient-price">
+                                    {ingredient.price > 0 ? `+$${ingredient.price.toFixed(2)}` : 'Free'}
+                                </p>
+                            </div>
+                            <label className="bab-ingredient-toggle">
+                                <input
+                                    type="checkbox"
+                                    id={`ingredient-${ingredient.id}`}
+                                    checked={checkedIngredients[index]?.checked ?? false}
+                                    onChange={handleChange(index)}
+                                />
+                                <span className="bab-toggle-slider"></span>
+                            </label>
+                        </div>
+                    ))}
+                </div>
+
+                {selectedIngredients.length > 0 && (
+                    <div className="bab-summary">
+                        <h4>Selected Ingredients ({selectedIngredients.length}):</h4>
+                        <div className="bab-selected-list">
+                            {selectedIngredients.map(checkedIng => {
+                                const ingredient = ingredientData.find(ing => ing.id === checkedIng.ingredient_id);
+                                return ingredient ? (
+                                    <span key={ingredient.id} className="bab-selected-item">
+                                        {ingredient.name}
+                                    </span>
+                                ) : null;
+                            })}
+                        </div>
+                        <div className="bab-total-price">
+                            Total: ${totalPrice.toFixed(2)}
+                        </div>
+                    </div>
+                )}
+
+                <div className="bab-actions">
+                    <button className="bab-cancel-btn" onClick={onClose}>
+                        Cancel
+                    </button>
+                    <button 
+                        className="bab-add-btn" 
+                        onClick={addItem}
+                        disabled={selectedIngredients.length === 0}
+                    >
+                        Add to Cart - ${totalPrice.toFixed(2)}
+                    </button>
+                </div>
+            </div>
+        </div>
     );
 }
 

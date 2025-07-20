@@ -1,0 +1,463 @@
+/* Modern Ingredients Menu Styles */
+.ingredients-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    z-index: 999;
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  .ingredients-menu {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 95%;
+    max-width: 520px;
+    max-height: 85vh;
+    background: linear-gradient(145deg, #ffffff, #f8f9fa);
+    border-radius: 20px;
+    box-shadow: 
+      0 20px 60px rgba(0, 0, 0, 0.15),
+      0 0 0 1px rgba(255, 140, 0, 0.1);
+    padding: 0;
+    z-index: 1000;
+    overflow: hidden;
+    animation: slideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideIn {
+    from { 
+      opacity: 0;
+      transform: translate(-50%, -60%) scale(0.9);
+    }
+    to { 
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+  
+  /* Header Section */
+  .ingredients-header {
+    background: linear-gradient(135deg, #ff8c00, #ff6b35);
+    color: white;
+    padding: 25px 30px;
+    border-radius: 20px 20px 0 0;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .ingredients-menu h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+  
+  .ingredients-menu .burger-name {
+    font-size: 18px;
+    font-weight: 500;
+    margin-top: 5px;
+    opacity: 0.9;
+  }
+  
+  .ingredients-close-button {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+  }
+  
+  .ingredients-close-button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+  }
+  
+  .ingredients-header::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+  }
+  
+  /* Scrollable Content Area */
+  .ingredients-content {
+    padding: 30px;
+    max-height: calc(85vh - 180px);
+    overflow-y: auto;
+  }
+  
+  .ingredients-content::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .ingredients-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+  }
+  
+  .ingredients-content::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #ff8c00, #ff6b35);
+    border-radius: 3px;
+  }
+  
+  /* Instructions */
+  .ingredients-instructions {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(33, 150, 243, 0.2);
+    margin-bottom: 25px;
+    text-align: center;
+  }
+  
+  .ingredients-instructions p {
+    margin: 0;
+    color: #1565c0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  
+  /* Ingredients List */
+  .ingredients-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+  
+  .ingredient-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    background: linear-gradient(135deg, #ffffff, #f8f9fa);
+    border: 2px solid #e9ecef;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .ingredient-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border-color: rgba(255, 140, 0, 0.3);
+  }
+  
+  .ingredient-item.disabled {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-color: #dee2e6;
+    opacity: 0.7;
+  }
+  
+  .ingredient-item.disabled .ingredient-info {
+    text-decoration: line-through;
+    opacity: 0.6;
+  }
+  
+  .ingredient-item.disabled::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(220, 53, 69, 0.1) 10px,
+      rgba(220, 53, 69, 0.1) 20px
+    );
+    pointer-events: none;
+  }
+  
+  .ingredient-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    transition: all 0.3s ease;
+  }
+  
+  .ingredient-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #212529;
+    margin: 0 0 5px 0;
+  }
+  
+  .ingredient-price {
+    font-size: 14px;
+    color: #6c757d;
+    font-weight: 500;
+    margin: 0;
+  }
+  
+  .ingredient-price.extra-cost {
+    color: #ff8c00;
+    font-weight: 600;
+  }
+  
+  /* Toggle Switch */
+  .ingredient-toggle {
+    position: relative;
+    width: 60px;
+    height: 34px;
+    margin-left: 20px;
+  }
+  
+  .ingredient-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  .toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border-radius: 34px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+  }
+  
+  .toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background: white;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .ingredient-toggle input:checked + .toggle-slider {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+  }
+  
+  .ingredient-toggle input:checked + .toggle-slider:before {
+    transform: translateX(26px);
+  }
+  
+  .toggle-slider:hover {
+    transform: scale(1.05);
+  }
+  
+  /* Action Buttons */
+  .ingredients-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    padding: 25px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 15px;
+    border: 2px solid rgba(255, 140, 0, 0.1);
+  }
+  
+  .ingredients-actions button {
+    flex: 1;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .ingredients-actions button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+  }
+  
+  .ingredients-actions button:hover::before {
+    left: 100%;
+  }
+  
+  .add-to-cart-btn {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+  }
+  
+  .add-to-cart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+  }
+  
+  .cancel-btn {
+    background: linear-gradient(135deg, #6c757d, #5a6268);
+    color: white;
+  }
+  
+  .cancel-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(108, 117, 125, 0.3);
+  }
+  
+  /* Summary Section */
+  .ingredients-summary {
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 193, 7, 0.2);
+    margin-bottom: 20px;
+  }
+  
+  .ingredients-summary h4 {
+    margin: 0 0 15px 0;
+    color: #856404;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  
+  .removed-ingredients-list {
+    margin: 10px 0;
+    padding-left: 20px;
+    color: #856404;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  
+  .removed-ingredients-list li {
+    margin-bottom: 5px;
+  }
+  
+  .price-adjustment {
+    font-size: 16px;
+    font-weight: 600;
+    color: #856404;
+    margin: 10px 0 0 0;
+    text-align: right;
+  }
+  
+  .price-adjustment.positive {
+    color: #ff8c00;
+  }
+  
+  .price-adjustment.negative {
+    color: #28a745;
+  }
+  
+  /* Empty State */
+  .ingredients-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #6c757d;
+  }
+  
+  .ingredients-empty h3 {
+    margin: 0 0 15px 0;
+    font-size: 24px;
+    font-weight: 600;
+  }
+  
+  .ingredients-empty p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 480px) {
+    .ingredients-menu {
+      width: 98%;
+      max-height: 90vh;
+      border-radius: 15px;
+    }
+    
+    .ingredients-header {
+      padding: 20px;
+    }
+    
+    .ingredients-menu h2 {
+      font-size: 20px;
+    }
+    
+    .ingredients-menu .burger-name {
+      font-size: 16px;
+    }
+    
+    .ingredients-content {
+      padding: 20px;
+    }
+    
+    .ingredient-item {
+      padding: 15px;
+    }
+    
+    .ingredient-name {
+      font-size: 16px;
+    }
+    
+    .ingredient-toggle {
+      width: 50px;
+      height: 28px;
+    }
+    
+    .toggle-slider:before {
+      height: 20px;
+      width: 20px;
+      left: 4px;
+      bottom: 4px;
+    }
+    
+    .ingredient-toggle input:checked + .toggle-slider:before {
+      transform: translateX(22px);
+    }
+    
+    .ingredients-actions {
+      flex-direction: column;
+      padding: 20px;
+    }
+    
+    .ingredients-actions button {
+      padding: 14px 18px;
+      font-size: 14px;
+    }
+  }
