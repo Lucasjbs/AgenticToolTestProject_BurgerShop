@@ -26,7 +26,7 @@
   --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-/* Main About Page Container */
+
 .about-page {
   margin: 20px;
   padding: 0;
@@ -74,7 +74,7 @@
   }
 }
 
-/* Enhanced Header Section */
+
 .about-header {
   background: var(--gradient-primary);
   color: white;
@@ -137,7 +137,6 @@
   position: relative;
 }
 
-/* Enhanced Grid Layout */
 .about-grid {
   display: grid;
   gap: 32px;
@@ -154,7 +153,7 @@
   }
 }
 
-/* Enhanced Section Headers */
+
 .about-page h2 {
   color: var(--orange-primary);
   font-size: 2rem;
@@ -182,7 +181,7 @@
   to { width: 80px; }
 }
 
-/* Enhanced Brand Identity Card */
+
 .brand-identity {
   background: var(--gradient-card);
   padding: 32px;
@@ -227,7 +226,7 @@
   border-radius: 0 0 0 var(--border-radius-small);
 }
 
-/* Enhanced Mission Statement */
+
 .mission-statement {
   padding: 32px;
   background: var(--gradient-card);
@@ -269,7 +268,7 @@
   font-weight: 400;
 }
 
-/* Enhanced Company Info Section */
+
 .company-info-section {
   background: var(--gradient-card);
   padding: 48px 40px;
@@ -291,7 +290,7 @@
   border-radius: var(--border-radius-small) var(--border-radius-small) 0 0;
 }
 
-/* Enhanced Hours Grid */
+
 .hours-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -342,7 +341,7 @@
   border-color: rgba(255, 140, 0, 0.3);
 }
 
-/* Enhanced Contact Info */
+
 .contact-info {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -392,7 +391,7 @@
   font-weight: 600;
 }
 
-/* Enhanced Contact Form */
+
 .contact-form {
   background: var(--gradient-card);
   padding: 48px 40px;
@@ -458,7 +457,7 @@ textarea.form-control {
   font-family: inherit;
 }
 
-/* Enhanced Contact Method Selection */
+
 .contact-method {
   display: flex;
   gap: 20px;
@@ -520,7 +519,6 @@ textarea.form-control {
   box-shadow: var(--shadow-medium);
 }
 
-/* Enhanced Message Field */
 .message-field {
   margin-bottom: 28px;
 }
@@ -572,7 +570,7 @@ textarea.form-control {
   font-style: italic;
 }
 
-/* Enhanced Reviews Section */
+
 .reviews-container {
   display: grid;
   gap: 28px;
@@ -637,7 +635,7 @@ textarea.form-control {
   font-size: 1.1rem;
 }
 
-/* Enhanced Buttons */
+
 .btn-orange,
 #submitMessage {
   background: var(--gradient-primary);
@@ -695,7 +693,6 @@ textarea.form-control {
   }
 }
 
-/* Enhanced Utility Classes */
 sup {
   color: var(--orange-primary);
   font-weight: bold;
@@ -731,7 +728,7 @@ select:focus {
   outline: none;
 }
 
-/* Enhanced Mobile Responsiveness */
+
 @media (max-width: 768px) {
   .about-page {
     margin: 16px;
@@ -813,12 +810,12 @@ select:focus {
   }
 }
 
-/* Enhanced Smooth Scrolling */
+
 html {
   scroll-behavior: smooth;
 }
 
-/* Enhanced Loading Animation */
+
 @keyframes shimmer {
   0% { background-position: -200px 0; }
   100% { background-position: calc(200px + 100%) 0; }
@@ -830,13 +827,13 @@ html {
   animation: shimmer 1.5s infinite;
 }
 
-/* Enhanced Focus States for Accessibility */
+
 .about-page *:focus-visible {
   outline: 3px solid var(--orange-primary);
   outline-offset: 2px;
 }
 
-/* Enhanced Print Styles */
+
 @media print {
   .about-page {
     box-shadow: none;

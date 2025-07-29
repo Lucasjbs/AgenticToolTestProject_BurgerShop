@@ -2,15 +2,16 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import PageTitle from ".../../../components/Card/PageTitle";
-import ShoppingCart from ".../../../components/Overlays/ShoppingCart";
-import "../../styles/checkout.css";
+import PageTitle from "../../../../../components/Card/PageTitle";
+import ShoppingCart from "../../../../../components/Overlays/ShoppingCart";
+import "../../../../../styles/checkout.css";
 
 function Checkout() {
   const router = useRouter();
   const [currentExpDate, setCurrentExpDate] = useState("");
   const [maxExpDate, setMaxExpDate] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showCart, setShowCart] = useState(false);
   const [formData, setFormData] = useState({
     custName: "",
     custEmail: "",
@@ -70,7 +71,7 @@ function Checkout() {
       
       if (!cartData.checkout_line_items || cartData.checkout_line_items.length === 0) {
         alert("Your cart is empty. Please add items to your cart first.");
-        router.push("/menu"); // or wherever your menu is
+        router.push("/menu");
         return;
       }
 
@@ -92,7 +93,7 @@ function Checkout() {
         cart_data: cartData
       };
 
-      // Submit the order (you'll need to create this endpoint)
+      // need to create endpoint
       const response = await fetch("http://localhost:8080/api/checkout/submit-order", {
         method: "POST",
         headers: {
@@ -127,8 +128,30 @@ function Checkout() {
         <div className="checkout-container">
           <div className="checkout-left">
             <div className="order-details">
-              <ShoppingCart isCheckoutPage={true} />
+              <ShoppingCart 
+                isOverlay={false}              
+                showCheckoutButton={false}     
+                showRemoveButtons={false}     
+                showSignInForm={false}        
+                customTitle="Order Summary"
+              />
             </div>
+            <button 
+              className="view-cart-details-btn"
+              onClick={() => setShowCart(true)}
+              type="button"
+              style={{
+                marginTop: "1rem",
+                padding: "0.5rem 1rem",
+                backgroundColor: "var(--primary-color)",
+                color: "white",
+                border: "none",
+                borderRadius: "5px",
+                cursor: "pointer"
+              }}
+            >
+              View Cart Details
+            </button>
           </div>
 
           <div className="checkout-right">
@@ -273,6 +296,18 @@ function Checkout() {
           </div>
         </div>
       </div>
+
+      {/* Shopping Cart Overlayshows when "View Cart Details" is clicked */}
+      {showCart && (
+        <ShoppingCart
+          onClose={() => setShowCart(false)}
+          isOverlay={true}
+          showCheckoutButton={false}        
+          showRemoveButtons={true}         
+          showSignInForm={false}
+          customTitle="Order Details"
+        />
+      )}
     </>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../../styles/globals.css";
 import "../../styles/ShoppingCart.css";
+import "../../styles/checkout.css";
 import Header from "../../components/Layout/Header";
 import Footer from "../../components/Layout/Footer";
 
