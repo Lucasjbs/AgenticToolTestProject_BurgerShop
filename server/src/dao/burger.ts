@@ -17,9 +17,13 @@ export async function getBurgerById(id: number): Promise<IBurger> {
 export async function getBurgersByIds(ids: number[]): Promise<IBurger[]> {
   if (ids.length === 0) return [];
 
-  const placeholders = ids.map(() => '?').join(', ');
-  const [rows] = await connection.query<BurgerRow[]>(`SELECT * FROM burgers WHERE id IN (${placeholders})`, ids);
-  return rows;
+  const burgers: IBurger[] = [];
+  for (const id of ids) {
+    const [rows] = await connection.query<BurgerRow[]>('SELECT * FROM burgers WHERE id = ?', [id]);
+    if (rows.length > 0) burgers.push(rows[0]);
+  }
+  
+  return burgers;
 }
 
 export async function saveNewBurger(burger: IBurger): Promise<any[]> {
